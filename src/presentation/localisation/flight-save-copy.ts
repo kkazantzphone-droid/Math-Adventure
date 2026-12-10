@@ -1,4 +1,32 @@
+import type { GalaxyCheckpoint } from '../../domain/infinity-galaxy/checkpoint';
+import { expeditionCopy } from './expedition-copy';
+import { campaignCopy } from './galaxy-campaign-copy';
+import { galaxyCopy } from './infinity-galaxy-copy';
 import type { PrototypeLocale } from './locales';
+import { tideglassCopy } from './tideglass-copy';
+
+export function flightPositionLabel(
+  position: GalaxyCheckpoint,
+  locale: PrototypeLocale,
+) {
+  const map = expeditionCopy(locale);
+  if (position.kind === 'tideglass')
+    return position.atGate
+      ? map.finale
+      : tideglassCopy(locale).stageTitle[position.tideglass.stage];
+  if (position.kind === 'harbour')
+    return galaxyCopy(locale).destinations[position.location];
+  if (position.kind === 'voyage') {
+    const rescue = campaignCopy(locale);
+    return rescue.stops[position.voyage.sector + 1] ?? rescue.route;
+  }
+  const place = position.expedition.place;
+  return place === 'hub'
+    ? map.hub
+    : place === 'ending'
+      ? map.finale
+      : map.worlds[place];
+}
 
 const english = {
   label: 'Save or open a game',
@@ -8,6 +36,12 @@ const english = {
   codeHint: 'Write down this code to return here.',
   enter: 'Enter a flight code',
   restore: 'Go to this position',
+  preview: 'Replace your saved position?',
+  current: 'Your current flight',
+  incoming: 'Flight to open',
+  replace: 'Replace my saved position',
+  cancel: 'Keep my current flight',
+  same: 'Your flight is already at this position.',
   download:
     'Download started. Next time, open the saved game file to carry on.',
   pass: 'Keep your flight file. To return, choose Open saved game and select it.',
@@ -20,6 +54,12 @@ const english = {
 };
 
 const greek: typeof english = {
+  preview: 'Να αντικατασταθεί η αποθηκευμένη σου θέση;',
+  current: 'Η τωρινή σου πτήση',
+  incoming: 'Η πτήση που θέλεις να ανοίξεις',
+  replace: 'Αντικατάσταση της αποθηκευμένης θέσης',
+  cancel: 'Κρατάω την τωρινή μου πτήση',
+  same: 'Η πτήση σου βρίσκεται ήδη σε αυτή τη θέση.',
   label: 'Αποθήκευση ή άνοιγμα παιχνιδιού',
   save: 'Αποθήκευση παιχνιδιού',
   open: 'Άνοιγμα αποθηκευμένου παιχνιδιού',
@@ -40,6 +80,12 @@ const greek: typeof english = {
 };
 
 const german: typeof english = {
+  preview: 'Deine gespeicherte Position ersetzen?',
+  current: 'Dein aktueller Flug',
+  incoming: 'Flug, den du öffnen möchtest',
+  replace: 'Meine gespeicherte Position ersetzen',
+  cancel: 'Meinen aktuellen Flug behalten',
+  same: 'Dein Flug ist bereits an dieser Position.',
   label: 'Spiel speichern oder öffnen',
   save: 'Spiel speichern',
   open: 'Gespeichertes Spiel öffnen',

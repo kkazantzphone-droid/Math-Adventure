@@ -5,12 +5,18 @@ import {
   MAX_CHECKPOINT_LENGTH,
   type GalaxyCheckpoint,
 } from '../../domain/infinity-galaxy/checkpoint';
-import { flightSaveCopy } from '../../presentation/localisation/flight-save-copy';
+import {
+  flightPositionLabel,
+  flightSaveCopy,
+} from '../../presentation/localisation/flight-save-copy';
 import type { PrototypeLocale } from '../../presentation/localisation/locales';
 import { readFlightFile } from './flight-save-file';
 import './flight-saves.css';
 
-type Notice = 'download' | 'loaded' | 'invalid' | 'unavailable' | 'changed';
+type Notice =
+  'download' | 'loaded' | 'invalid' | 'unavailable' | 'changed' | 'same';
+export type FlightRestoreMode =
+  'direct' | 'blocked' | { readonly shipName: string };
 
 export function FlightSaves({
   checkpoint,
@@ -18,12 +24,14 @@ export function FlightSaves({
   uiLocale,
   disabled,
   portableSave,
+  restoreMode,
 }: {
   readonly checkpoint: GalaxyCheckpoint;
   readonly onRestore: (checkpoint: GalaxyCheckpoint) => void;
   readonly uiLocale: PrototypeLocale;
   readonly disabled: boolean;
   readonly portableSave?: (code: string) => Blob;
+  readonly restoreMode: FlightRestoreMode;
 }) {
   const copy = flightSaveCopy(uiLocale);
   const code = encodeCheckpoint(checkpoint);
@@ -31,6 +39,30 @@ export function FlightSaves({
   const fileInput = useRef<HTMLInputElement>(null);
   const request = useRef(0);
   const pickerRequest = useRef<number | null>(null);
+  const [preview, setPreview] = useState<{
+    fromCode: string;
+    shipName: string;
+    next: GalaxyCheckpoint;
+    ticket: number;
+  } | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const restoreDisabled = disabled || restoreMode === 'blocked';
+  const targetShip =
+    typeof restoreMode === 'object' ? restoreMode.shipName : null;
+  // Forget an old confirmation even if the ship later returns to its former position.
+  if (
+    preview &&
+    (preview.fromCode !== code ||
+      restoreDisabled ||
+      preview.shipName !== targetShip)
+  )
+    setPreview(null);
+  useLayoutEffect(() => {
+    const node = dialog.current;
+    if (!node || !preview) return;
+    node.showModal();
+    return () => node.close();
+  }, [preview]);
   const [entered, setEntered] = useState('');
   const [result, setResult] = useState<{ code: string; notice: Notice } | null>(
     null,
@@ -41,7 +73,7 @@ export function FlightSaves({
     () => () => {
       request.current++;
     },
-    [code, disabled],
+    [code, restoreDisabled, targetShip],
   );
   const notice = result?.code === code ? result.notice : null;
 
@@ -71,13 +103,43 @@ export function FlightSaves({
   }
 
   function restore(next: GalaxyCheckpoint | null) {
+    if (restoreDisabled) return;
     if (!next) {
       setResult({ code, notice: 'invalid' });
       return;
     }
     setEntered('');
+    if (targetShip !== null) {
+      if (code === encodeCheckpoint(next)) {
+        setResult({ code, notice: 'same' });
+        return;
+      }
+      setResult(null);
+      setPreview({
+        fromCode: code,
+        shipName: targetShip,
+        next,
+        ticket: request.current,
+      });
+      return;
+    }
     setResult({ code: encodeCheckpoint(next), notice: 'loaded' });
     onRestore(next);
+  }
+
+  function confirm() {
+    if (
+      !preview ||
+      preview.ticket !== request.current ||
+      preview.fromCode !== code ||
+      restoreDisabled ||
+      preview.shipName !== targetShip
+    )
+      return;
+    request.current++;
+    setPreview(null);
+    setResult({ code: encodeCheckpoint(preview.next), notice: 'loaded' });
+    onRestore(preview.next);
   }
 
   async function openFile(input: HTMLInputElement) {
@@ -85,7 +147,7 @@ export function FlightSaves({
     input.value = '';
     const openedAt = pickerRequest.current;
     pickerRequest.current = null;
-    if (disabled || !file) return;
+    if (restoreDisabled || !file) return;
     if (openedAt !== null && openedAt !== request.current) {
       setResult({ code, notice: 'changed' });
       return;
@@ -114,7 +176,7 @@ export function FlightSaves({
         <button
           type="button"
           data-flight-open-button
-          disabled={disabled}
+          disabled={restoreDisabled}
           onClick={() => {
             pickerRequest.current = ++request.current;
             fileInput.current?.click();
@@ -128,7 +190,7 @@ export function FlightSaves({
           type="file"
           accept=".html,.txt"
           data-flight-open
-          disabled={disabled}
+          disabled={restoreDisabled}
           aria-label={copy.open}
           onChange={(event) => {
             void openFile(event.currentTarget);
@@ -160,7 +222,7 @@ export function FlightSaves({
         <form
           onSubmit={(event) => {
             event.preventDefault();
-            if (disabled) return;
+            if (restoreDisabled) return;
             request.current++;
             restore(decodeCheckpoint(entered.trim().toUpperCase()));
           }}
@@ -174,18 +236,61 @@ export function FlightSaves({
             autoCapitalize="characters"
             autoComplete="off"
             spellCheck={false}
-            disabled={disabled}
+            disabled={restoreDisabled}
             onChange={(event) => setEntered(event.currentTarget.value)}
           />
           <button
             type="submit"
             data-flight-code-load
-            disabled={disabled || !entered.trim()}
+            disabled={restoreDisabled || !entered.trim()}
           >
             {copy.restore}
           </button>
         </form>
       </details>
+      {preview && (
+        <dialog
+          ref={dialog}
+          className="galaxy-import-preview"
+          data-flight-import-preview
+          aria-labelledby={inputId + '-preview'}
+          aria-describedby={inputId + '-ship'}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') event.stopPropagation();
+          }}
+          onCancel={(event) => {
+            event.preventDefault();
+            setPreview(null);
+          }}
+        >
+          <h2 id={inputId + '-preview'}>{copy.preview}</h2>
+          <dl>
+            <dt id={inputId + '-ship'}>
+              {copy.current} · {preview.shipName}
+            </dt>
+            <dd data-flight-import-current>
+              {flightPositionLabel(checkpoint, uiLocale)} <code>{code}</code>
+            </dd>
+            <dt>{copy.incoming}</dt>
+            <dd data-flight-import-incoming>
+              {flightPositionLabel(preview.next, uiLocale)}{' '}
+              <code>{encodeCheckpoint(preview.next)}</code>
+            </dd>
+          </dl>
+          <div className="galaxy-save-buttons">
+            <button
+              type="button"
+              data-flight-import-cancel
+              onClick={() => setPreview(null)}
+            >
+              {copy.cancel}
+            </button>
+            <button type="button" data-flight-import-confirm onClick={confirm}>
+              {copy.replace}
+            </button>
+          </div>
+        </dialog>
+      )}
     </section>
   );
 }

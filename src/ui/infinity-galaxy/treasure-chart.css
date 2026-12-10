@@ -1,0 +1,105 @@
+.treasure-chart {
+  container-type: inline-size;
+  border-block-start: 1px dashed #a68e63;
+  margin-block-start: 0.9em;
+  padding-block-start: 0.8em;
+}
+
+.treasure-chart h4 {
+  margin: 0;
+  color: #ffe3a3;
+  font-size: 1.12em;
+}
+
+.treasure-chart .treasure-bearings {
+  color: #c3dedf;
+  font-size: 0.94em;
+}
+
+.treasure-waters {
+  width: 100%;
+  max-width: 20rem;
+  margin-block-start: 0.6em;
+  border-spacing: 2px;
+  table-layout: fixed;
+  text-align: center;
+}
+
+.treasure-waters thead td {
+  width: 1em;
+}
+
+.treasure-waters th {
+  padding: 0;
+  color: #ffe3a3;
+  font-variant-numeric: tabular-nums;
+}
+
+.treasure-waters td {
+  padding: 0;
+}
+
+.treasure-chart .treasure-waters button {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0;
+  color: #bce6df;
+  border: 1px solid #82bac1;
+  border-radius: 0.45rem;
+  background: linear-gradient(155deg, #1d5b68, #173848);
+  font: inherit;
+  font-size: 1.1em;
+  cursor: pointer;
+}
+
+.treasure-chart .treasure-waters button[data-searched='true'] {
+  border: 2px solid #ffe3a3;
+  color: #ffe3a3;
+}
+
+.treasure-chart .treasure-waters button[data-found='true'] {
+  background: #e4d7a8;
+  color: #16373a;
+}
+
+.treasure-chart .treasure-message:empty {
+  margin: 0;
+}
+
+.treasure-chart .treasure-message {
+  color: #ffe3a3;
+}
+
+.treasure-chart .treasure-replay {
+  min-height: 44px;
+  max-width: 100%;
+  margin-block-start: 0.6em;
+  padding: 0.55em 0.85em;
+  border: 1px solid #b0dbca;
+  border-radius: 0.65rem;
+  color: #153335;
+  background: #b9ecda;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.treasure-chart h4:focus-visible {
+  outline: 2px solid #fff3ae;
+  outline-offset: 3px;
+}
+
+@container (max-width: 225px) {
+  .treasure-waters {
+    /* Four 44px targets, a number gutter and native table spacing. */
+    width: max(100%, 214px);
+    margin-inline-start: calc((100% - max(100%, 214px)) / 2);
+  }
+
+  .treasure-waters thead td {
+    width: 22px;
+  }
+}

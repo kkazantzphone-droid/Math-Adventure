@@ -8,6 +8,7 @@ import {
 } from '../../domain/infinity-galaxy/tideglass';
 import type { PrototypeLocale } from '../../presentation/localisation/locales';
 import { tideglassCopy } from '../../presentation/localisation/tideglass-copy';
+import { TreasureChart } from './TreasureChart';
 import scout from './art/scout-ship.webp';
 import ferry from './art/rescue-ferry.webp';
 import './tideglass-lighthouse.css';
@@ -306,6 +307,12 @@ export function TideglassLighthouse({
               <FoldedChart />
               <h3>{story.chart}</h3>
               <p>{story.discovery}</p>
+              <TreasureChart
+                difficulty={state.difficulty}
+                variant={state.chart}
+                uiLocale={uiLocale}
+                instructionLocale={instructionLocale}
+              />
             </div>
             <div className="tide-actions" lang={uiLocale}>
               <button

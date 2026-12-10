@@ -24,9 +24,13 @@ When the four beacons are lit, fly through the Infinity Gate and choose **Follow
 
 Mara, the keeper of Tideglass Lighthouse, is tapping on the brass rail. Her lantern boats are waiting in fog, and her lamp points at her boots. Sail to her jetty using either of the two distances on your controls. You can return to the start of the channel to try another route. At the tower, load the counterweight basket and aim the lens. Work the shutter to send the harbour signal. The length of a flash is a button choice, so you can pause between flashes.
 
-After the last boat ties up, open the blue biscuit tin its sailor brings ashore.
+After the last boat ties up, open the blue biscuit tin its sailor brings ashore. Read Mara's sister's clue. Count rows down from the top and columns across from the left, then select the square where they meet. An empty square lets you try again. Find all three keepsakes by unfolding the next chart after each discovery. Explorer uses a 3 × 3 chart, Navigator a 3 × 4 chart and Captain a 4 × 4 chart. The search is for this visit only. Your ship still resumes at the lighthouse homecoming.
 
-To try just this chapter, open **Tideglass-Lighthouse.html** in a browser. It opens in Greek at the first Explorer crossing. Choose **Save game** to keep a playable copy at your current position. The Windows edition uses its usual three ship slots.
+To try the ending from a clean browser flight, open **Flight code** and enter `IG3-T-0-0-3-5-3-3`. This opens Explorer's first chart with the boats already home. To start that lighthouse crossing instead, enter `IG3-T-0-0-0-0-0-0`. Developers can build the standalone browser game with `node scripts/build-infinity-galaxy.mjs` after the pinned dependency install. The game opens directly from `.cache/galaxy-delivery/Infinity-Galaxy.html`.
+
+In the Windows game, importing a different flight file or code previews the replacement for your selected ship. Cancel to keep sailing from your current position. Early harbour and ferry codes (`IG1`) carry the position only. If you move one to another ship, that ship's difficulty applies when you reach the four worlds.
+
+In the browser edition, choose **Save game** to keep a playable HTML copy at your current position. The Windows edition uses its usual three ship slots. To build the Windows ZIP from source, run `.\desktop\build.ps1` from the repository root with the pinned Node installation, the .NET Framework reference assemblies, .NET SDK 10.0.401 and the WebView2 SDK files specified in the script. It writes `.cache/windows-game/Math-Adventure-Windows.zip`.
 
 ### Tideglass verification on 10 December 2026
 

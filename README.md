@@ -5,7 +5,8 @@ open **InfinityGalaxy.exe** and pick one of three save slots. **Start the story*
 begins at the sleeping observatory. Follow the comet, rescue a stranded ferry
 and light four world beacons to open the Infinity Gate. At the gate, choose
 **Follow the signal** to visit Tideglass Lighthouse and help Mara guide the
-lantern boats home. **Explore the four worlds**
+lantern boats home. Open the sailor's biscuit tin to search for treasure using
+Mara's row and column clues. **Explore the four worlds**
 opens the star chart immediately. Return to the same slot to continue a flight
 or an unfinished puzzle. Each player can choose Explorer, Navigator or Captain.
 See the [game guide](docs/INFINITY_GALAXY_FIRST_MISSION.md) for controls and gameplay.

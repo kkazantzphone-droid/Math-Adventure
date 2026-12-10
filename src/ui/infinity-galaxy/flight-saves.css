@@ -23,6 +23,30 @@
 .galaxy-saves .galaxy-save-notice:empty {
   margin: 0;
 }
+.galaxy-import-preview {
+  max-inline-size: min(32rem, calc(100% - 1.5rem));
+  max-block-size: 90dvh;
+  border: 1px solid #9db8ce;
+  border-radius: 0.8rem;
+  padding: 1rem;
+  color: #fff;
+  background: #132339;
+}
+.galaxy-import-preview::backdrop {
+  background: #050b18cf;
+}
+.galaxy-import-preview h2,
+.galaxy-import-preview dd {
+  margin: 0;
+}
+.galaxy-import-preview dt {
+  margin-block-start: 0.7rem;
+  color: #b7f4e3;
+}
+.galaxy-import-preview code {
+  display: block;
+  overflow-wrap: anywhere;
+}
 .galaxy-flight-code summary {
   display: list-item;
   width: fit-content;

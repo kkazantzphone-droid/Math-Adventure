@@ -11,9 +11,7 @@ import {
 } from '../../../domain/infinity-galaxy/expedition';
 import { initialMission } from '../../../domain/infinity-galaxy/mission';
 import { galaxyCopy } from '../../../presentation/localisation/infinity-galaxy-copy';
-import { expeditionCopy } from '../../../presentation/localisation/expedition-copy';
-import { tideglassCopy } from '../../../presentation/localisation/tideglass-copy';
-import { campaignCopy } from '../../../presentation/localisation/galaxy-campaign-copy';
+import { flightPositionLabel } from '../../../presentation/localisation/flight-save-copy';
 import {
   isPrototypeLocale,
   type PrototypeLocale,
@@ -80,24 +78,7 @@ function startPosition(
 function slotCaption(slot: Slot, locale: PrototypeLocale) {
   const copy = desktopCopy(locale);
   if (slot.kind !== 'ready') return copy[slot.kind];
-  const position = slot.checkpoint;
-  if (position.kind === 'tideglass')
-    return position.atGate
-      ? expeditionCopy(locale).finale
-      : tideglassCopy(locale).stageTitle[position.tideglass.stage];
-  if (position.kind === 'harbour')
-    return galaxyCopy(locale).destinations[position.location];
-  if (position.kind === 'voyage')
-    return (
-      campaignCopy(locale).stops[position.voyage.sector + 1] ?? copy.rescue
-    );
-  const map = expeditionCopy(locale);
-  const place = position.expedition.place;
-  return place === 'hub'
-    ? map.hub
-    : place === 'ending'
-      ? map.finale
-      : map.worlds[place];
+  return flightPositionLabel(slot.checkpoint, locale);
 }
 
 function Emblem({ id }: { readonly id: SlotId }) {
@@ -494,6 +475,13 @@ export function DesktopGame() {
             uiLocale={locale}
             instructionLocale={locale}
             initialCheckpoint={current.initial}
+            restoreMode={
+              current.id === null
+                ? 'direct'
+                : saveState === 'saved'
+                  ? { shipName: copy.slots[current.id] }
+                  : 'blocked'
+            }
             difficulty={playDifficulty}
             onCheckpointChange={storePosition}
             onExit={exitFlight}

@@ -41,7 +41,7 @@ import { galaxyCopy } from '../../presentation/localisation/infinity-galaxy-copy
 import type { PrototypeLocale } from '../../presentation/localisation/locales';
 import { StarAtlas } from './StarAtlas';
 import { CampaignRoute } from './CampaignRoute';
-import { FlightSaves } from './FlightSaves';
+import { FlightSaves, type FlightRestoreMode } from './FlightSaves';
 import { RescueVoyage } from './RescueVoyage';
 import { ExpeditionWorlds } from './ExpeditionWorlds';
 import { TideglassLighthouse } from './TideglassLighthouse';
@@ -95,6 +95,7 @@ export function InfinityGalaxy({
   headingRef,
   initialCheckpoint,
   portableSave,
+  restoreMode = 'direct',
   difficulty = 'explorer',
   onCheckpointChange,
 }: {
@@ -106,6 +107,7 @@ export function InfinityGalaxy({
   readonly headingRef?: Ref<HTMLHeadingElement>;
   readonly initialCheckpoint?: GalaxyCheckpoint;
   readonly portableSave?: (code: string) => Blob;
+  readonly restoreMode?: FlightRestoreMode;
   readonly difficulty?: Difficulty;
   readonly onCheckpointChange?: (checkpoint: GalaxyCheckpoint) => void;
 }) {
@@ -648,6 +650,7 @@ export function InfinityGalaxy({
       )}
       <FlightSaves
         checkpoint={checkpoint}
+        restoreMode={restoreMode}
         uiLocale={uiLocale}
         disabled={disabled}
         onRestore={resume}

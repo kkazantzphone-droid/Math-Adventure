@@ -1,5 +1,7 @@
 # Decision register
 
+The 2026-12-10 request to continue Infinity Galaxy adds a replayable coordinate search inside the Tideglass keepsake and a confirmation before importing a different route into a Windows ship slot. The [game guide](INFINITY_GALAXY_FIRST_MISSION.md#beyond-the-infinity-gate) describes both. The search uses the current chart and difficulty and lasts for the visit. The existing checkpoint formats continue to identify the same positions.
+
 On 2026-12-10 the owner requested a playable continuation of the Infinity Galaxy story. The next chapter follows the four-world Infinity Gate to Tideglass Lighthouse. It uses the existing difficulty, local flight slots and draft languages. The [game guide](INFINITY_GALAXY_FIRST_MISSION.md#beyond-the-infinity-gate) describes the route and controls.
 
 On 2026-12-10 the owner requested a directly launchable game with a continuous

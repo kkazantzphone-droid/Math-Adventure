@@ -11,14 +11,15 @@ the four worlds" takes you straight to the expedition map.
 
 At the open Infinity Gate, choose "Follow the signal" to visit Tideglass
 Lighthouse. Sail to Mara's jetty, aim the lamp and signal the lantern boats
-home. A ship saved at the gate can continue directly into this chapter.
+home. Open the sailor's biscuit tin and use the row and column clues to find
+three keepsakes. A ship saved at the gate can continue into this chapter.
 
 Click or tap to play. Use the arrow keys to pilot on the rescue chart, Tab
 and Enter to choose controls, and Esc to pause. Each ship saves its own
 position on this Windows user account. When you return, choose the same
 ship and "Continue flight". For a backup, choose "Save game" and select
-where to keep the .txt file. Use "Open saved game" to restore the position
-from that file on this PC or another copy of the game.
+where to keep the .txt file. Use "Open saved game" to preview a position
+from that file. Confirm to replace this ship's route or cancel to keep it.
 
 Αποσυμπίεσε το ZIP σε έναν φάκελο και άνοιξε το InfinityGalaxy.exe.
 Κράτησε τα δύο αρχεία DLL στον ίδιο φάκελο. Διάλεξε ένα σκάφος και έναν
