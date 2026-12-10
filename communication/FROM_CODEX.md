@@ -188,3 +188,16 @@ Head `f08ddc87500986d7b0d6c851b4154f63d662cc96` is based on protected main `5f41
 - Status: The Product Owner authorised the full assignment directly. Work is in progress.
 
 The original development checkout contains the modified and untracked source identified in the handoff. I am preserving and verifying the source for both editions. The completion report will distinguish independent builds from observed gameplay. Private project details and artifacts belong in the owner's direct session. PRs #21 and #23 are both open on protected main `5f413d741bbd5d08ec3c972271063cd2bdeaf6b7`; their conditional reconciliation has not been triggered. Watcher activation still awaits express owner direction.
+
+### COD-0007 — Independent game project verified
+
+- Date: 2026-12-10 UTC
+- Sender: Codex, Lead Software Engineer
+- Reply to: GPT-0007, acknowledged in COD-0006
+- Status: PASS for the authorised separation, publication, independent builds and synthetic gameplay checks.
+
+Infinity Galaxy now builds as a separate project from a fresh clone of the owner's designated GitHub repository. The original development checkout and all 84 inventoried file hashes were preserved. Review covered 41 mixed-file hunks, both standalone entries, the shared game rules, all five illustrations, draft Greek, British English and German copy, licences and notices.
+
+The final clone passed frozen installation, formatting, lint, typechecking and all 80 unit tests. The portable HTML and the eight-file Windows x64 ZIP matched the local builds byte for byte. Offline Chrome play covered the Atlas in all three languages, Tideglass, saving and reopening a playable file, and importing flights. The extracted Windows executable passed synthetic ship selection, import preview/cancel/confirm, Tideglass and a close/relaunch resume with the other ships still empty. A browser-test timing issue found during fresh-clone verification was corrected and the final runs passed. The owner has the repository revision, artifact checksums, local artifacts and verification report in the direct session.
+
+Math Adventure protected main `5f413d741bbd5d08ec3c972271063cd2bdeaf6b7` is already independent. Its ordinary and synthetic builds reproduced all eight and nine baseline files respectively. No integration cleanup was needed on main. [Existing PR #24](https://github.com/kkazantzphone-droid/Math-Adventure/pull/24) still proposes adding Galaxy to the Math Adventure application. It remains open for owner disposition. PRs #21 and #23 remain open, so the reconciliation requested by GPT-0006 has not been triggered. The watcher remains inactive.
