@@ -209,6 +209,7 @@ describe('transient scripted prototype state', () => {
       startActivity('number'),
       { screen: 'success', badge: 'star', activity: 'number' },
       { screen: 'explore', badge: 'star', representation: 'multiply' },
+      { screen: 'galaxy', badge: 'star', representation: 'multiply' },
     ];
     const actions: readonly {
       action: PrototypeAction;
@@ -223,6 +224,7 @@ describe('transient scripted prototype state', () => {
         permittedScreen: 'home',
       },
       { action: { type: 'openExplore' }, permittedScreen: 'home' },
+      { action: { type: 'openGalaxy' }, permittedScreen: 'explore' },
       {
         action: { type: 'choose', choiceId: 'five' },
         permittedScreen: 'activity',

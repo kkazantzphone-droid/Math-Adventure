@@ -1,0 +1,63 @@
+.galaxy-saves {
+  margin-block: 1rem;
+  padding-block-start: 0.9rem;
+  border-block-start: 1px solid #536e88;
+}
+.galaxy-save-buttons,
+.galaxy-flight-code form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+.galaxy-save-buttons button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+}
+.galaxy-save-buttons span {
+  color: #b7f4e3;
+  font-size: 1.15em;
+}
+.galaxy-saves .galaxy-save-notice:empty {
+  margin: 0;
+}
+.galaxy-flight-code summary {
+  display: list-item;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  padding-block: 0.6em;
+  color: #deedff;
+  cursor: pointer;
+}
+.galaxy-flight-code summary:focus-visible,
+.galaxy-flight-code input:focus-visible {
+  outline: 3px solid #fff3ae;
+  outline-offset: 3px;
+}
+.galaxy-flight-code p {
+  margin: 0.4rem 0;
+}
+.galaxy-flight-code code {
+  display: inline-block;
+  margin-block-end: 0.8rem;
+  color: var(--galaxy-gold);
+  font-size: 1.1em;
+  user-select: all;
+}
+.galaxy-flight-code label {
+  flex-basis: 100%;
+}
+.galaxy-flight-code input {
+  min-width: 0;
+  width: min(100%, 16em);
+  min-height: 44px;
+  padding: 0.45em 0.6em;
+  border: 1px solid #9db8ce;
+  border-radius: 0.5em;
+  color: #fff;
+  background: #101f36;
+  font: inherit;
+}

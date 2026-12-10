@@ -1,0 +1,28 @@
+Math Adventure | Infinity Galaxy
+
+Windows x64
+
+Extract the ZIP to a folder, then double-click InfinityGalaxy.exe. Keep the
+two DLL files beside the executable.
+
+Choose one of the three ships and a puzzle difficulty. "Start the story"
+begins at the sleeping observatory and leads to a rescue flight. "Explore
+the four worlds" takes you straight to the expedition map.
+
+Click or tap to play. Use the arrow keys to pilot on the rescue chart, Tab
+and Enter to choose controls, and Esc to pause. Each ship saves its own
+position on this Windows user account. When you return, choose the same
+ship and "Continue flight". For a backup, choose "Save game" and select
+where to keep the .txt file. Use "Open saved game" to restore the position
+from that file on this PC or another copy of the game.
+
+Αποσυμπίεσε το ZIP σε έναν φάκελο και άνοιξε το InfinityGalaxy.exe.
+Κράτησε τα δύο αρχεία DLL στον ίδιο φάκελο. Διάλεξε ένα σκάφος και έναν
+βαθμό δυσκολίας. Με το «Ξεκίνα την ιστορία» ξεκινάς από το αστεροσκοπείο.
+Με το «Εξερεύνησε τους τέσσερις κόσμους» πηγαίνεις κατευθείαν στον χάρτη.
+Για να συνεχίσεις, άνοιξε ξανά το παιχνίδι από τον ίδιο λογαριασμό Windows,
+διάλεξε το ίδιο σκάφος και πάτησε «Συνέχισε την πτήση».
+
+The game uses the Microsoft Edge WebView2 Evergreen Runtime and .NET
+Framework 4.8 on the PC. All story, pictures and game rules are bundled in
+the executable.

@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import type { ChapterFamilyId } from '../../application/growing-world';
 import {
@@ -17,6 +17,8 @@ import type {
 } from '../../domain/growing-world/explore';
 import type { LanguagePreferences } from '../../presentation/localisation';
 import { resolvePrototypeLocale } from '../../presentation/localisation';
+import { galaxyCopy } from '../../presentation/localisation/infinity-galaxy-copy';
+import { InfinityGalaxy } from '../infinity-galaxy/InfinityGalaxy';
 import {
   getGrowingWorldCopy,
   growingWorldText,
@@ -24,6 +26,9 @@ import {
 import './growing-world.css';
 
 type Workshop = 'parts' | 'arrays';
+function focusMissionHeading(node: HTMLHeadingElement | null) {
+  node?.focus();
+}
 interface WorkspaceSession {
   readonly workshop: Workshop;
   readonly split: SplitWorkspace;
@@ -89,6 +94,8 @@ export function ExploreWorld({
   const [sessions, setSessions] = useState<
     Readonly<Record<string, WorkspaceSession>>
   >({});
+  const [adventureBadge, setAdventureBadge] = useState<string | null>(null);
+  const adventureButton = useRef<HTMLButtonElement>(null);
   const current = sessions[contextKey] ?? initialSession;
   const update = (next: WorkspaceSession) => {
     if (!disabled)
@@ -101,6 +108,23 @@ export function ExploreWorld({
   const ui = getGrowingWorldCopy(uiLocale);
   const copy = getGrowingWorldCopy(instructionLocale);
   const prefix = useId();
+  if (adventureBadge === contextKey) {
+    return (
+      <div data-explore-world>
+        <InfinityGalaxy
+          key={contextKey}
+          uiLocale={uiLocale}
+          instructionLocale={instructionLocale}
+          headingRef={focusMissionHeading}
+          disabled={disabled}
+          onExit={() => {
+            setAdventureBadge(null);
+            requestAnimationFrame(() => adventureButton.current?.focus());
+          }}
+        />
+      </div>
+    );
+  }
   const split = splitRelationship(current.split);
   const array = arrayRelationship(current.array);
   if (!split.ok || !array.ok) return <p role="status">{ui.unavailable}</p>;
@@ -144,6 +168,17 @@ export function ExploreWorld({
       <h2 id={`${prefix}-heading`} tabIndex={-1}>
         {copy.exploreTitle}
       </h2>
+      <button
+        ref={adventureButton}
+        type="button"
+        className="world-adventure-entry"
+        data-world-adventure="infinity"
+        lang={uiLocale}
+        disabled={disabled}
+        onClick={() => setAdventureBadge(contextKey)}
+      >
+        {galaxyCopy(uiLocale).title} <span aria-hidden="true">→</span>
+      </button>
       <p>{copy.exploreIntro}</p>
       <p className="world-unassessed" data-world-unassessed>
         {copy.unassessed}

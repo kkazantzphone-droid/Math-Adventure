@@ -1,0 +1,140 @@
+.galaxy-scene {
+  container-type: inline-size;
+}
+
+.galaxy-hover,
+.galaxy-airframe,
+.galaxy-hull {
+  position: absolute;
+  inset: 0;
+}
+
+.galaxy-airframe {
+  --launch-pitch: -7deg;
+}
+
+.galaxy-airframe[data-facing='left'] {
+  --launch-pitch: 7deg;
+}
+
+.galaxy-airframe[data-facing='left'] .galaxy-hull {
+  scale: -1 1;
+}
+
+.galaxy-exhaust {
+  position: absolute;
+  left: -44%;
+  top: 50%;
+  width: 52%;
+  height: 15%;
+  border-radius: 100% 28% 28% 100%;
+  background: linear-gradient(90deg, transparent, #78dceb 40%, #fff8cc 90%);
+  transform-origin: right center;
+  opacity: 0;
+}
+
+.galaxy-ship .galaxy-item {
+  right: 32%;
+  bottom: 17%;
+}
+
+.galaxy-telescope-beam {
+  position: absolute;
+  left: 92.7%;
+  top: 28%;
+  width: 19%;
+  height: 7%;
+  pointer-events: none;
+  transform: translateY(-50%) rotate(-30deg);
+  transform-origin: left center;
+  clip-path: polygon(0 45%, 100% 0, 100% 100%, 0 55%);
+  background: linear-gradient(90deg, #fff4bcab, #a5e8ff40 65%, transparent);
+}
+
+/* The inner frame is new on each flight. The outer ship keeps its current
+   position when the pilot changes course partway through a transition. */
+@media (prefers-reduced-motion: no-preference) {
+  .infinity-galaxy[data-motion='on'] {
+    .galaxy-ship {
+      transition:
+        left 800ms cubic-bezier(0.35, 0.02, 0.22, 1),
+        top 740ms cubic-bezier(0.18, 0, 0.25, 1);
+    }
+
+    .galaxy-airframe[data-launched='true'] {
+      rotate: 0deg;
+      translate: 0 0;
+      transition:
+        rotate 740ms cubic-bezier(0.26, -0.75, 0.32, 1),
+        translate 740ms cubic-bezier(0.26, -0.75, 0.32, 1);
+
+      @starting-style {
+        rotate: var(--launch-pitch);
+        translate: 0 -12%;
+      }
+
+      .galaxy-exhaust {
+        scale: 0.25 0.45;
+        transition:
+          scale 680ms ease-in 70ms,
+          opacity 620ms ease-in 70ms;
+
+        @starting-style {
+          scale: 1 1;
+          opacity: 0.95;
+        }
+      }
+    }
+
+    .galaxy-item[data-loading='true'] {
+      translate: 0 0;
+      scale: 1;
+      transition:
+        translate 650ms cubic-bezier(0.22, 0.65, 0.24, 1),
+        scale 650ms ease-out;
+    }
+
+    .galaxy-item.spark[data-loading='true'] {
+      @starting-style {
+        translate: 1.8cqw -3.4cqw;
+        scale: 1.8;
+      }
+    }
+
+    .galaxy-item.lantern[data-loading='true'] {
+      @starting-style {
+        translate: -10cqw 0.7cqw;
+        scale: 0.5;
+      }
+    }
+
+    .galaxy-workshop-glow,
+    .galaxy-telescope-glow {
+      transition: opacity 750ms ease-out;
+
+      @starting-style {
+        opacity: 0;
+      }
+    }
+
+    .galaxy-telescope-beam {
+      transition: opacity 650ms ease-out 120ms;
+
+      @starting-style {
+        opacity: 0;
+      }
+    }
+
+    .galaxy-comet {
+      translate: 0 0;
+      transition:
+        translate 1450ms cubic-bezier(0.18, 0.66, 0.28, 1) 240ms,
+        opacity 400ms ease-in 240ms;
+
+      @starting-style {
+        translate: -50cqw 10cqw;
+        opacity: 0;
+      }
+    }
+  }
+}

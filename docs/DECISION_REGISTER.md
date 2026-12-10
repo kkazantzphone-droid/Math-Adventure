@@ -1,5 +1,17 @@
 # Decision register
 
+On 2026-12-10 the owner requested a directly launchable game with a continuous
+adventure, goals, saved progress and challenges for a broad age range. The private
+Windows x64 game embeds the existing React client, stores three independent
+anonymous game positions on the device and runs the same deterministic rules as
+the other entries. The owner chose the gameplay objective. Windows was selected
+as the delivery target for this build. Playtesting, public release and household
+assessment policies remain separate decisions. See the [game guide](INFINITY_GALAXY_FIRST_MISSION.md).
+
+On 2026-12-10 the owner requested motion in the existing illustrated Infinity Galaxy mission. The [mission guide](INFINITY_GALAXY_FIRST_MISSION.md) records the flight, cargo, telescope and atlas interactions, the scene motion switch and browser evidence. This change covers the presentation of that mission. The effect on children's interest is an open user-experience question.
+
+The owner also reported that the star illustration appeared to stop at ten. The [atlas correction](INFINITY_GALAXY_FIRST_MISSION.md#reading-the-star-map) gives all 19 existing scales a distinct picture and a visible key at the larger scales.
+
 Current Goal **D57**, owner-commissioned 2026-10-22, authorizes
 [Keep my adventure](KEEP_MY_ADVENTURE_DESIGN.md): parent-controlled local backup,
 validated preview, fresh-destination restore and recovery for the existing saved

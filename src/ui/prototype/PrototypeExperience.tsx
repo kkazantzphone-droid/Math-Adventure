@@ -6,6 +6,8 @@ import {
 } from '../../presentation/localisation/format';
 import type { LanguagePreferences } from '../../presentation/localisation/preferences';
 import type { SpeechController } from '../../presentation/speech/controller';
+import { galaxyCopy } from '../../presentation/localisation/infinity-galaxy-copy';
+import { InfinityGalaxy } from '../infinity-galaxy/InfinityGalaxy';
 import { SpeechControls } from '../speech/SpeechControls';
 import {
   dispatchPrototypeAction,
@@ -228,7 +230,7 @@ export function PrototypeScreen({
         ? copy.homeHeading
         : state.screen === 'success'
           ? copy.success
-          : state.screen === 'explore'
+          : state.screen === 'explore' || state.screen === 'galaxy'
             ? copy.explore
             : state.activity === 'number'
               ? copy.numberHeading
@@ -296,19 +298,40 @@ export function PrototypeScreen({
           </div>
         </header>
         <div className="prototype-content">
-          <h1
-            id="prototype-screen-heading"
-            className="screen-heading"
-            ref={headingRef}
-            tabIndex={-1}
-            lang={
-              state.screen === 'activity' || state.screen === 'success'
-                ? instruction.locale
-                : uiCopy.locale
-            }
-          >
-            {heading}
-          </h1>
+          {state.screen === 'galaxy' ? (
+            <InfinityGalaxy
+              uiLocale={uiCopy.locale}
+              instructionLocale={instruction.locale}
+              onExit={() => onAction({ type: 'back' })}
+              headingLevel={1}
+              {...(headingRef === undefined ? {} : { headingRef })}
+            />
+          ) : (
+            <h1
+              id="prototype-screen-heading"
+              className="screen-heading"
+              ref={headingRef}
+              tabIndex={-1}
+              lang={
+                state.screen === 'activity' || state.screen === 'success'
+                  ? instruction.locale
+                  : uiCopy.locale
+              }
+            >
+              {heading}
+            </h1>
+          )}
+          {state.screen === 'explore' && (
+            <button
+              type="button"
+              className="primary-button"
+              data-world-adventure="infinity"
+              onClick={() => onAction({ type: 'openGalaxy' })}
+            >
+              {galaxyCopy(uiCopy.locale).title}
+              <Icon kind="arrow" />
+            </button>
+          )}
           {intro !== null && (
             <p
               className="screen-intro"
@@ -319,7 +342,7 @@ export function PrototypeScreen({
               {intro}
             </p>
           )}
-          {speechControls}
+          {state.screen !== 'galaxy' && speechControls}
 
           {state.screen === 'badges' && (
             <div className="badge-choices">

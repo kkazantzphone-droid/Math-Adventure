@@ -1,0 +1,720 @@
+.expedition-worlds {
+  min-inline-size: 0;
+  margin-block: 0.9rem 1.2rem;
+  padding: clamp(0.65rem, 2.2vw, 1.4rem);
+  color: #eef4fa;
+  border: 1px solid #536e82;
+  border-radius: 1.05rem;
+  background: linear-gradient(140deg, #193648, #131e34 65%);
+  overflow-wrap: anywhere;
+}
+.exp-head,
+.exp-overview,
+.exp-beacons,
+.exp-gate-ready,
+.exp-ending-actions,
+.exp-instruments,
+.exp-footer,
+.exp-buoys,
+.exp-levers,
+.exp-levers > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+.exp-head {
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.7rem 1.3rem;
+  margin-block-end: 1rem;
+}
+.exp-head > div:first-child {
+  flex: 1 1 17rem;
+}
+.exp-head h2 {
+  margin: 0;
+  color: #fff1d2;
+  font-size: clamp(1.45rem, 3.6vw, 2.3rem);
+  line-height: 1.12;
+}
+.exp-head h2:focus {
+  outline: none;
+}
+.exp-head p {
+  margin: 0.4em 0 0;
+  line-height: 1.45;
+}
+.exp-overview {
+  justify-content: flex-end;
+  color: #dce8f4;
+}
+.exp-beacons {
+  padding: 0.38em 0.66em;
+  color: #ffedc5;
+  background: #101f33;
+  border: 1px solid #68808d;
+  border-radius: 0.7em;
+}
+.exp-count {
+  font-weight: 650;
+}
+.exp-lamps {
+  display: flex;
+  gap: 5px;
+}
+.exp-lamps i {
+  display: block;
+  inline-size: 0.64em;
+  block-size: 0.82em;
+  border: 1px solid #b1c7d5;
+  border-radius: 50% 50% 3px 3px;
+  background: #3c5264;
+}
+[data-world-art='numeria'] {
+  --xp-quadrant: left top;
+  --xp-accent: #ffd28b;
+}
+[data-world-art='crystals'] {
+  --xp-quadrant: right top;
+  --xp-accent: #f0b3e1;
+}
+[data-world-art='robots'] {
+  --xp-quadrant: left bottom;
+  --xp-accent: #9ee8d9;
+}
+[data-world-art='geometry'] {
+  --xp-quadrant: right bottom;
+  --xp-accent: #cfbcff;
+}
+.exp-lamps i[data-lit='true'] {
+  border-color: #fff3cd;
+  background: var(--xp-accent);
+  box-shadow: 0 0 6px var(--xp-accent);
+}
+.exp-star-map {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.55rem, 1.8vw, 1.05rem);
+}
+.infinity-galaxy .exp-planet {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: end;
+  min-inline-size: 0;
+  min-block-size: clamp(9.5em, 22vw, 15em);
+  padding: clamp(0.7em, 1.65vw, 1.15em);
+  text-align: start;
+  color: #fff8e5;
+  border: 1px solid #87a2ac;
+  border-radius: 0.85rem;
+}
+.exp-card-art,
+.exp-scene::before {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: #233948 url('./art/expedition-worlds.webp') var(--xp-quadrant) /
+    200% 200% no-repeat;
+}
+.exp-planet::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    #071524 0%,
+    #0c192bee 13%,
+    #071524d9 25%,
+    #07152412 64%
+  );
+}
+.exp-planet-copy {
+  display: grid;
+  gap: 0.18em;
+}
+.exp-planet-copy strong {
+  font-size: clamp(1.17em, 2.4vw, 1.6em);
+  line-height: 1.07;
+}
+.exp-planet-copy span {
+  color: #d4e5e9;
+  font-size: 0.92em;
+}
+.exp-planet[data-lit='true'] {
+  border: 3px double var(--xp-accent);
+}
+.exp-planet[data-lit='true'] .exp-planet-copy span {
+  color: var(--xp-accent);
+}
+.exp-card-icon {
+  position: absolute;
+  inset: 0.6em 0.6em auto auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #152637ed;
+  color: var(--xp-accent);
+  border: 1px solid var(--xp-accent);
+  inline-size: 2.5em;
+  block-size: 2.5em;
+}
+.exp-emblem {
+  width: 82%;
+  height: 82%;
+}
+.exp-gate-ready,
+.exp-ending-actions {
+  justify-content: space-between;
+  margin-block-start: 1rem;
+  color: #ffe9ac;
+}
+.infinity-galaxy .exp-primary {
+  padding-inline: 1.1em;
+  background: #abecd9;
+  color: #142f34;
+  border: 1px solid #e1fbdf;
+  font-weight: 700;
+}
+.exp-scene {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: end;
+  min-block-size: clamp(240px, 36vw, 355px);
+  padding: clamp(0.6rem, 2vw, 1.35rem);
+  border: 1px solid #adada3;
+  border-radius: 0.9rem;
+  background: #132a3c;
+}
+.exp-scene::before,
+.exp-scene::after {
+  content: '';
+  border-radius: inherit;
+}
+.exp-scene::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    #0714250a 0%,
+    #07142506 25%,
+    #07142567 62%,
+    #091d2be8 100%
+  );
+}
+.exp-crossing {
+  position: absolute;
+  top: 0.6em;
+  left: 0.7em;
+  padding: 0.3em 0.6em;
+  border-radius: 0.4em;
+  border: 1px solid #b9b8a2;
+  background: #102331ee;
+  color: #fff1ca;
+  font-weight: 650;
+}
+.exp-navigation {
+  position: relative;
+  margin: clamp(74px, 10vw, 104px) 2% 2%;
+}
+.exp-islands {
+  display: grid;
+  grid-template-columns: repeat(var(--stations), minmax(0, 1fr));
+  justify-items: center;
+  align-items: center;
+  gap: 0.2em;
+  list-style: none;
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+.exp-islands::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 7%;
+  right: 7%;
+  top: 48%;
+  border-top: 3px dashed #ffe7a4;
+  filter: drop-shadow(0 1px 2px #0e2940);
+}
+.exp-islands li {
+  display: grid;
+  place-items: center;
+  inline-size: min(100%, 3.4em);
+  aspect-ratio: 1.12;
+  border: 2px solid #ffe6a2;
+  border-radius: 46% 52% 43% 46%;
+  background: linear-gradient(
+    165deg,
+    #426459,
+    #25433e 62%,
+    #896f46 63%,
+    #544833
+  );
+  color: #fff1cc;
+  font-weight: 800;
+  font-family: system-ui, sans-serif;
+  font-size: clamp(1.05rem, 3vw, 1.6rem);
+  box-shadow:
+    0 4px 0 #1c3e45,
+    0 6px 12px #112c34;
+}
+.exp-islands li[data-gap='true'] {
+  border-style: dashed;
+  background: #192f45;
+  color: #d5fffa;
+}
+.exp-pilot-ferry {
+  position: absolute;
+  z-index: 1;
+  bottom: 100%;
+  width: clamp(55px, 14%, 116px);
+  transform: translateX(-50%);
+  pointer-events: none;
+  filter: drop-shadow(0 4px 2px #102f4199);
+}
+.exp-instruments {
+  justify-content: space-between;
+  margin-block-start: 0.7em;
+}
+.exp-buoys {
+  justify-content: center;
+  width: 100%;
+}
+.infinity-galaxy .exp-buoy {
+  min-inline-size: min(4em, 100%);
+  background: linear-gradient(
+    #fff0b8 0 15%,
+    #fdf2d4 17% 66%,
+    #e88050 68% 80%,
+    #ffe4ab 82%
+  );
+  border: 2px solid #f8b96d;
+  border-radius: 44% 44% 25% 25%;
+  color: #23374c;
+  font-weight: 800;
+}
+.exp-cavern {
+  container: crystal-cavern / inline-size;
+}
+.exp-gantry {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: clamp(0.65rem, 8vw, 6rem);
+  margin: 4.7rem 3% 1.5rem;
+}
+.infinity-galaxy .exp-lift {
+  position: relative;
+  display: grid;
+  align-content: end;
+  align-self: stretch;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff0d3;
+  transform: translateY(var(--sag));
+}
+.exp-cable {
+  position: absolute;
+  inset: -3em 22% 65%;
+  pointer-events: none;
+  border-inline: 3px double #f4d296;
+}
+.exp-crate {
+  position: relative;
+  display: grid;
+  gap: 0.15em;
+  justify-items: center;
+  padding: 0.45em;
+  border: 2px solid #d5ab73;
+  border-radius: 10% 10% 0.5em 0.5em;
+  background: linear-gradient(165deg, #553d41f2, #392a3cf7 68%, #704a42);
+  box-shadow: 0 5px 0 #241e30;
+}
+.exp-load {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2px;
+  width: min(92%, 9.6em);
+  min-height: 1em;
+  align-content: end;
+}
+.exp-load i,
+.exp-flying-gem {
+  display: block;
+  aspect-ratio: 0.86;
+  inline-size: min(100%, 1.3em);
+  clip-path: polygon(45% 0, 85% 22%, 100% 73%, 54% 100%, 9% 76%, 0 35%);
+  background: linear-gradient(
+    116deg,
+    #fbd2f2 0 23%,
+    #eb89bb 24% 49%,
+    #ac5d99 50% 71%,
+    #f6bad9 72%
+  );
+}
+.exp-crate strong b {
+  padding-inline: 0.25em;
+  color: #fff2b0;
+}
+.exp-lift-action {
+  padding: 0.23em 0.48em;
+  border-radius: 0.35em;
+  outline: 1px solid #a68a84;
+  background: #253349;
+  font-size: 0.88em;
+  color: #fff3c9;
+}
+.exp-flying-gem {
+  display: none;
+}
+.exp-machine {
+  display: flex;
+  position: relative;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.3rem;
+  margin: 4.5rem 4% 0.45rem;
+  padding: 0.65rem 1rem 1.4rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(#24383fcc, #152431f5);
+  border: 1px solid #b7a889;
+}
+.exp-press-head {
+  position: absolute;
+  bottom: 100%;
+  left: 23%;
+  width: max(18%, 55px);
+  aspect-ratio: 4;
+  background: linear-gradient(
+    90deg,
+    #53483b,
+    #f4c888 25%,
+    #ac8657 75%,
+    #564936
+  );
+  border: 2px solid #e0b374;
+  border-radius: 0.3em;
+}
+.exp-press-head::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 39%;
+  height: 75%;
+  width: 22%;
+  background: #ceae75;
+}
+.exp-stamp {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), 1fr);
+  gap: 3px;
+  width: min(62%, calc(var(--columns) * 1.55rem + 1.1rem));
+  padding: 0.45rem;
+  background: linear-gradient(130deg, #d9ba84, #a68156);
+  border: 2px solid #fae1ab;
+  border-radius: 0.45rem;
+}
+.exp-bolt {
+  display: block;
+  min-inline-size: 0;
+  aspect-ratio: 1;
+  border-radius: 33%;
+  background: radial-gradient(
+    circle at 30% 23%,
+    #f8ead2 0 15%,
+    #c2cac6 17% 42%,
+    #54636a 45% 77%,
+    #29353b 79%
+  );
+  border: 1px solid #334249;
+}
+.exp-dial {
+  padding: 0.3em 0.5em;
+  border: 1px solid #7e9b91;
+  background: #0b2732;
+  border-radius: 0.45rem;
+  color: #baf3d9;
+}
+.exp-belt {
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  bottom: 0.2rem;
+  height: 0.5rem;
+  border: 1px solid #a79578;
+  border-radius: 1em;
+  background: repeating-linear-gradient(
+    120deg,
+    #5b4b42 0 6px,
+    #b6a58c 7px 10px,
+    #3c4050 11px 16px
+  );
+}
+.exp-levers > div {
+  gap: 0.25rem;
+  padding: 0.25em 0.4em;
+  background: #102236;
+  border: 1px solid #506976;
+  border-radius: 0.5em;
+}
+.exp-levers > div span {
+  color: #f5e6ca;
+  padding-inline: 0.25em;
+}
+.infinity-galaxy .exp-levers button {
+  font:
+    700 1.3em/1 system-ui,
+    sans-serif;
+  padding: 0.2em;
+}
+.exp-geometry-scene {
+  align-content: center;
+}
+.exp-bridge {
+  display: grid;
+  gap: 0;
+  inline-size: min(100%, 29rem);
+  margin-inline: auto;
+  border: 2px solid #b6bca7;
+  border-radius: 0.5rem;
+  background: linear-gradient(155deg, #214757dc, #132c3ae8);
+}
+.infinity-galaxy .exp-bridge-tile,
+.exp-endpoint {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border-radius: 0;
+  border: 1px solid #6e8d92;
+  background: linear-gradient(140deg, #536368, #263f49);
+}
+.exp-endpoint {
+  display: grid;
+  place-items: center;
+  background: #294955;
+}
+.exp-rail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.exp-track-light {
+  stroke: #473c3a;
+}
+[data-connected='true'] > .exp-rail .exp-track-light {
+  stroke: #fff3a8;
+  stroke-width: 5;
+}
+.exp-rotate-mark {
+  position: absolute;
+  right: 3%;
+  bottom: 0;
+  width: 1.3em;
+  height: 1.3em;
+  border-radius: 50%;
+  background: #1b3444;
+  color: #fff3c5;
+  font:
+    700 clamp(10px, 1.8vw, 16px)/1.3 system-ui,
+    sans-serif;
+}
+.exp-endpoint img,
+.exp-lighthouse {
+  position: relative;
+  width: 74%;
+  height: 74%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 2px #0b2637);
+}
+.exp-footer {
+  gap: 0.5em;
+  margin-block-start: 0.75rem;
+  padding-block-start: 0.6rem;
+  border-top: 1px solid #536976;
+}
+.exp-hint:not([hidden]),
+.exp-feedback:not(:empty) {
+  margin: 0.6em 0 0;
+  padding: 0.55em 0.7em;
+  border-inline-start: 3px solid #e0d39e;
+  background: #1a3043;
+  color: #fff0c8;
+}
+.exp-homecoming {
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(235px, 40vw, 400px);
+  background: #142847 url('./art/lantern-harbour.webp') center / cover;
+  border: 1px solid #adbbaa;
+  border-radius: 0.8rem;
+}
+.exp-homecoming img {
+  position: absolute;
+  width: 22%;
+  left: 34%;
+  top: 48%;
+  filter: drop-shadow(0 4px 3px #14263d);
+}
+.exp-homecoming img:last-child {
+  width: 14%;
+  left: 51%;
+  top: 43%;
+}
+.exp-gate-ring {
+  position: absolute;
+  top: 5%;
+  left: 21%;
+  width: 22%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 0.5em double #fff2a1;
+  box-shadow:
+    inset 0 0 1em #72f6e1,
+    0 0 1em #72f6e1;
+  transform: rotate(-18deg) scaleX(0.68);
+}
+.exp-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+@media (max-width: 580px) {
+  .expedition-worlds {
+    padding-inline: 8px;
+  }
+  .exp-geometry-scene {
+    padding-inline: 3px;
+  }
+  .exp-star-map {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .infinity-galaxy .exp-planet {
+    min-block-size: 8em;
+  }
+  .exp-gantry {
+    margin-inline: 0;
+    gap: 0.55em;
+  }
+  .exp-bridge {
+    inline-size: 100%;
+  }
+  .exp-islands[data-long='true'] {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 2.2em), 1fr));
+  }
+  .exp-islands[data-long='true']::before {
+    display: none;
+  }
+}
+@container crystal-cavern (max-width: 24em) {
+  .exp-gantry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5em;
+    margin: 1.75em 0 0.75em;
+  }
+  .infinity-galaxy .exp-lift {
+    transform: translateY(calc(var(--sag) / 3));
+  }
+  .exp-cable {
+    inset-block-start: -1em;
+  }
+  .exp-gantry .exp-flying-gem {
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .infinity-galaxy[data-motion='on'] [data-exp-motion='true'] .exp-pilot-ferry {
+    animation: exp-arrival 0.68s ease-out;
+  }
+  .infinity-galaxy[data-motion='on'] [data-exp-motion='true'] .exp-lift {
+    transition: transform 0.24s ease-out;
+  }
+  .infinity-galaxy[data-motion='on'] [data-exp-motion='true'] .exp-flying-gem {
+    display: block;
+    position: absolute;
+    width: 1.5em;
+    left: 50%;
+    top: -0.4em;
+    pointer-events: none;
+    opacity: 0;
+    animation: exp-transfer 0.42s ease-in-out;
+    --exp-dir: 1;
+  }
+  .infinity-galaxy[data-motion='on']
+    [data-exp-motion='true']
+    .exp-flying-gem[data-to='left'] {
+    --exp-dir: -1;
+  }
+  .infinity-galaxy[data-motion='on']
+    [data-exp-motion='true']
+    [data-stamped='true']
+    .exp-press-head {
+    animation: exp-strike 0.5s ease-in-out;
+  }
+}
+@keyframes exp-arrival {
+  from {
+    transform: translate(-130%, -7%) rotate(-4deg);
+  }
+  to {
+    transform: translate(-50%, 0);
+  }
+}
+@keyframes exp-transfer {
+  0% {
+    transform: translate(calc(-3em * var(--exp-dir)), 1.5em);
+    opacity: 1;
+  }
+  48% {
+    transform: translate(-0.6em, -1.3em);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(2em * var(--exp-dir)), 1.5em);
+    opacity: 0;
+  }
+}
+@keyframes exp-strike {
+  48% {
+    transform: translateY(77%);
+  }
+}
+@media (forced-colors: active) {
+  .exp-lamps i[data-lit='true'] {
+    background: Highlight;
+  }
+  .exp-planet[data-lit='true'] {
+    border-color: Highlight;
+  }
+  .exp-scene::after,
+  .exp-planet::after {
+    background: Canvas;
+    opacity: 0.72;
+  }
+  .exp-rail,
+  .exp-lighthouse,
+  .exp-load,
+  .exp-bolt {
+    forced-color-adjust: none;
+  }
+  .exp-head h2:focus-visible {
+    outline: 2px solid Highlight;
+  }
+}

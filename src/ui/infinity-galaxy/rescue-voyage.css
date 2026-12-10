@@ -1,0 +1,412 @@
+.rescue-voyage {
+  --sea: #112640;
+  --mist: #477990;
+  --route-light: #9eeee2;
+  --chart-edge: #65828d;
+  --sky-pan: left top;
+  --sky-zoom: 300%;
+  min-inline-size: 0;
+  margin-block: 0.9rem 1.2rem;
+  padding: clamp(0.55rem, 2vw, 1.35rem);
+  color: #edf4fa;
+  background: linear-gradient(130deg, #173044, #121e33 65%);
+  border: 1px solid #536e82;
+  border-radius: 1.05rem;
+}
+.rescue-voyage[data-voyage-sector='1'] {
+  --sea: #2f2242;
+  --mist: #976ca1;
+  --route-light: #e0bdf4;
+  --chart-edge: #8d799a;
+  --sky-pan: right top;
+  --sky-zoom: 520%;
+}
+.rescue-voyage[data-voyage-sector='2'] {
+  --sea: #16323e;
+  --mist: #ad825b;
+  --route-light: #ffdda6;
+  --chart-edge: #9f8c79;
+  --sky-pan: center top;
+  --sky-zoom: 450%;
+}
+.voyage-defs {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+}
+.voyage-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  margin-block-end: 0.8rem;
+}
+.voyage-heading > div:first-child {
+  flex: 1 1 18rem;
+}
+.voyage-heading h3 {
+  margin: 0;
+  color: #fff1d2;
+  font-size: clamp(1.25rem, 3vw, 1.9rem);
+  line-height: 1.15;
+}
+.voyage-heading p {
+  margin: 0.35em 0 0;
+  line-height: 1.4;
+}
+.voyage-meter,
+.voyage-destination {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  flex-wrap: wrap;
+}
+.voyage-meter {
+  padding: 0.3em 0.6em;
+  max-inline-size: 100%;
+  color: #f3e8d2;
+  border: 1px solid #66798e;
+  border-radius: 0.7rem;
+  background: #101f33;
+}
+.voyage-meter strong {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.voyage-meter .voyage-icon,
+.voyage-destination .voyage-icon {
+  flex: none;
+  inline-size: 2em;
+  block-size: 2em;
+}
+.voyage-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(0.5rem, 2vw, 1.2rem);
+}
+.voyage-map {
+  min-inline-size: 0;
+  padding: clamp(3px, 0.7vw, 8px);
+  border: 1px solid var(--chart-edge);
+  border-radius: 0.8rem;
+  background: linear-gradient(
+    130deg,
+    #4a6374,
+    #182a3a 30%,
+    #243a4b 75%,
+    #607284
+  );
+  box-shadow:
+    0 5px 15px #020e1a60,
+    inset 0 0 0 2px #142434;
+}
+.voyage-map:focus-visible,
+.voyage-guide > summary:focus-visible {
+  outline: 3px solid #fff3ae;
+  outline-offset: 3px;
+}
+.voyage-squares {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 0.4rem;
+  background:
+    radial-gradient(
+      ellipse at 87% 2%,
+      color-mix(in srgb, var(--mist), transparent 40%),
+      transparent 57%
+    ),
+    linear-gradient(
+      130deg,
+      transparent,
+      color-mix(in srgb, var(--sea), transparent 30%) 68%
+    ),
+    url('./art/lantern-harbour.webp') var(--sky-pan) / var(--sky-zoom) auto,
+    var(--sea);
+  box-shadow: inset 0 0 1.5rem #091523;
+  touch-action: manipulation;
+}
+.voyage-square {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-inline-size: 0;
+  min-block-size: 0;
+  border: 1px solid #b0d7e323;
+}
+.voyage-square[data-voyage-step]:not([data-kind='rock']) {
+  cursor: pointer;
+  background: #ace6de16;
+}
+.voyage-square[data-voyage-step]:not([data-kind='rock'])::after {
+  content: '';
+  position: absolute;
+  inset: 5%;
+  border: 1px dashed #c5f8ee88;
+  border-radius: 13%;
+}
+.voyage-square[data-voyage-step]:not([data-kind='rock']):hover {
+  background: #ace6de35;
+}
+.voyage-square[data-current='true']::before {
+  content: '';
+  position: absolute;
+  inset: 13% 7%;
+  border: 2px solid #fff0a8;
+  border-radius: 50%;
+  box-shadow:
+    0 0 8px #f4cf7445,
+    inset 0 0 12px #fff3a31c;
+}
+.voyage-icon {
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+}
+.voyage-square > .voyage-icon {
+  inline-size: 79%;
+  block-size: 79%;
+  filter: drop-shadow(0 3px 2px #06142688);
+}
+.voyage-square[data-kind='rock']:nth-child(3n) .voyage-icon {
+  transform: rotate(38deg);
+}
+.voyage-square[data-kind='rock']:nth-child(3n + 1) .voyage-icon {
+  transform: rotate(-23deg) scale(0.87);
+}
+.voyage-square[data-ready='true'] {
+  background: radial-gradient(
+    ellipse,
+    #ffeaa76b 0%,
+    #ffc25b19 53%,
+    transparent 76%
+  );
+}
+.voyage-square[data-collected='true'] > .voyage-icon {
+  opacity: 0.55;
+  transform: scale(0.78);
+}
+.voyage-check {
+  position: absolute;
+  inset-inline-end: 8%;
+  inset-block-end: 7%;
+  display: grid;
+  place-items: center;
+  font:
+    bold clamp(10px, 1.6vw, 19px)/1 system-ui,
+    sans-serif;
+  color: #082c2a;
+  background: #9de8d1;
+  border: 1px solid #dbfff2;
+  border-radius: 50%;
+  inline-size: 1.3em;
+  block-size: 1.3em;
+}
+.voyage-craft {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.voyage-formation {
+  position: relative;
+  inline-size: 95%;
+  block-size: 88%;
+}
+.voyage-craft[data-facing='left'] .voyage-formation {
+  transform: scaleX(-1);
+}
+.voyage-scout,
+.voyage-formation .voyage-icon-ferry {
+  position: absolute;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 3px #07111a);
+}
+.voyage-craft[data-towing='true'] .voyage-scout {
+  inset-block-start: 2%;
+  inset-inline-end: -4%;
+  inline-size: 77%;
+  block-size: 76%;
+}
+.voyage-craft[data-towing='true'] .voyage-formation::before {
+  content: '';
+  position: absolute;
+  left: 28%;
+  top: 57%;
+  width: 25%;
+  height: 2px;
+  transform: rotate(-28deg);
+  background: #ffebac;
+}
+.voyage-formation .voyage-icon-ferry {
+  inset-inline-start: -4%;
+  inset-block-end: 0;
+  inline-size: 55%;
+  block-size: 55%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .infinity-galaxy[data-motion='on'] .voyage-craft {
+    transition:
+      left 180ms ease-out,
+      top 180ms ease-out;
+  }
+  .infinity-galaxy[data-motion='on'] .voyage-check {
+    animation: voyage-earned 300ms ease-out;
+  }
+}
+@keyframes voyage-earned {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.voyage-helm {
+  padding: clamp(0.55rem, 1.5vw, 1rem);
+  background: #102135;
+  border: 1px solid #425e75;
+  border-radius: 0.8rem;
+  min-inline-size: 0;
+}
+.voyage-destination {
+  color: var(--route-light);
+}
+.voyage-homecoming {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.8;
+  margin-block-end: 0.6em;
+  background: #10233a url('./art/lantern-harbour.webp') left 76% / 300% auto;
+  border: 1px solid #b5a278;
+  border-radius: 0.55rem;
+}
+.voyage-homecoming img {
+  position: absolute;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px #0e1426);
+}
+.voyage-homecoming img:first-child {
+  right: 3%;
+  bottom: 17%;
+  width: 52%;
+}
+.voyage-homecoming img:last-child {
+  right: 34%;
+  bottom: 47%;
+  width: 31%;
+}
+.voyage-readout {
+  margin-block: 0.3em 0.55em;
+  line-height: 1.35;
+}
+.voyage-readout p,
+.voyage-steer-hint {
+  margin: 0;
+  color: #d3e2ec;
+  font-size: 0.92em;
+}
+.voyage-readout strong {
+  display: block;
+  margin-block-start: 0.3em;
+  color: #ffe4a0;
+}
+.voyage-pad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(44px, 1fr));
+  grid-template-areas: '. up .' 'left down right';
+  gap: 4px;
+  max-inline-size: 15rem;
+  margin-inline: auto;
+}
+.voyage-pad [data-voyage-move='up'] {
+  grid-area: up;
+}
+.voyage-pad [data-voyage-move='left'] {
+  grid-area: left;
+}
+.voyage-pad [data-voyage-move='down'] {
+  grid-area: down;
+}
+.voyage-pad [data-voyage-move='right'] {
+  grid-area: right;
+}
+.infinity-galaxy .voyage-pad button {
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  min-block-size: 46px;
+  border-color: #9ab3c5;
+  background: linear-gradient(#2c4962, #22384e);
+  color: #fff3d4;
+  font:
+    700 1.5rem/1 system-ui,
+    sans-serif;
+  touch-action: manipulation;
+}
+.infinity-galaxy .voyage-next {
+  inline-size: 100%;
+  color: #112c31;
+  background: #a7ebd8;
+  border-color: #c9ffec;
+  font-weight: 700;
+}
+.voyage-steer-hint:not(:empty) {
+  margin-block-start: 0.6em;
+}
+.voyage-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.voyage-guide {
+  margin-block-start: 0.5em;
+  color: #d0e4eb;
+}
+.voyage-guide summary {
+  min-block-size: 44px;
+  align-content: center;
+  cursor: pointer;
+}
+.voyage-guide ul {
+  margin: 0;
+  padding-inline-start: 1.5em;
+}
+@media (min-width: 760px) {
+  .voyage-layout {
+    grid-template-columns: minmax(0, 2.5fr) minmax(11rem, 1fr);
+  }
+}
+@media (forced-colors: active) {
+  .voyage-squares {
+    background: Canvas;
+  }
+  .voyage-square,
+  .voyage-square[data-voyage-step]:not([data-kind='rock'])::after {
+    border-color: CanvasText;
+  }
+  .voyage-square[data-current='true']::before {
+    border-color: Highlight;
+  }
+  .voyage-icon,
+  .voyage-defs {
+    forced-color-adjust: none;
+  }
+  .voyage-map:focus-visible,
+  .voyage-guide summary:focus-visible {
+    outline-color: Highlight;
+  }
+}

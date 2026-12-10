@@ -329,3 +329,22 @@
     border-color: Highlight;
   }
 }
+.world-adventure-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  min-height: 5rem;
+  padding: 1rem;
+  border: 2px solid #efbf7b;
+  border-radius: 0.9rem;
+  background:
+    linear-gradient(90deg, #10243df2, #10243dcc 58%, #10243d55),
+    url('../infinity-galaxy/art/lantern-harbour.webp') center 53% / cover;
+  color: #fff3d4;
+  font: inherit;
+  font-weight: 700;
+  text-align: start;
+  cursor: pointer;
+}

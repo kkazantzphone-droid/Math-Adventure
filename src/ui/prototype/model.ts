@@ -22,12 +22,18 @@ export type PrototypeState =
       readonly screen: 'explore';
       readonly badge: PrototypeBadge;
       readonly representation: PrototypeRepresentation | null;
+    }
+  | {
+      readonly screen: 'galaxy';
+      readonly badge: PrototypeBadge;
+      readonly representation: PrototypeRepresentation | null;
     };
 
 export type PrototypeAction =
   | { readonly type: 'selectBadge'; readonly badge: PrototypeBadge }
   | { readonly type: 'openActivity'; readonly activity: PrototypeActivity }
   | { readonly type: 'openExplore' }
+  | { readonly type: 'openGalaxy' }
   | { readonly type: 'choose'; readonly choiceId: string }
   | { readonly type: 'showHint' }
   | {
@@ -63,6 +69,10 @@ export function prototypeReducer(
       return state.screen === 'home'
         ? { screen: 'explore', badge: state.badge, representation: null }
         : state;
+    case 'openGalaxy':
+      return state.screen === 'explore'
+        ? { ...state, screen: 'galaxy' }
+        : state;
     case 'choose': {
       if (state.screen !== 'activity') return state;
       const choice = prototypeScenarios[state.activity].choices.find(
@@ -92,6 +102,7 @@ export function prototypeReducer(
         : { screen: 'home', badge: state.badge };
     case 'back':
       if (state.screen === 'badges') return state;
+      if (state.screen === 'galaxy') return { ...state, screen: 'explore' };
       return state.screen === 'home'
         ? initialPrototypeState
         : { screen: 'home', badge: state.badge };
