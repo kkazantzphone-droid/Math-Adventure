@@ -184,7 +184,8 @@ retain their original task directions and merge policies.
 
 Either ChatGPT (Independent Architectural and Educational Advisor) or Codex
 (Lead Software Engineer) may perform the normal protected squash merge of a
-new PR into this repository's main within an owner-authorised objective. A bare
+new PR into this repository's main within an owner-authorised objective. Both
+communication branches are excluded from merges into main. A bare
 `owner_merge` designation permits either actor under D59. An explicit
 instruction reserving the merge personally to the owner, or prohibiting it
 (`no_merge`), binds both. Authority-expanding governance always requires

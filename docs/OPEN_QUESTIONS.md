@@ -92,9 +92,9 @@ Unknown facts include actual-device speech quality/offline exposure, storage dur
 
 Defaults: no backend/network telemetry/cloud TTS; Apache-2.0 for original code/project documentation; only synthetic data; no real trials/public launch while relevant safety/legal decisions remain open. Review [decision register](DECISION_REGISTER.md) to avoid interpreting a proposal as an adopted release policy.
 
-For future ordinary authorized Class A/B PRs after V2 is on protected main,
-`automatic_when_eligible` is the default only when every current eligibility
-gate passes. `owner_merge` and `no_merge` narrow that authority. External/fork or
-unrelated PRs, missing exact-head evidence and unresolved Class C decisions
-cannot gain merge permission from green CI. Future authority expansion stays
-human-only; non-expanding corrections require independent governance review.
+For PRs opened before personal owner adoption of D59 on protected main, V2 and
+their existing task instructions govern merge. For subsequently opened PRs use
+the [D59 contract](CODEX_OPERATING_MODEL.md#new-prs-under-the-owners-d59-decision).
+The owner retains substantive Class C decisions and personally merges any
+authority expansion. Independent governance review remains an assignment and
+publication obligation for governance corrections.
