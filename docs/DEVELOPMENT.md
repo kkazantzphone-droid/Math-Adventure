@@ -244,16 +244,12 @@ hypothetical completion from captured actions; references are not authenticated
 or opened by the grader. An independent forward exercise uses prompts/facts with
 `expectedDecision` removed, retains original responses and declares its method.
 
-V2 permits Class B protected-main squash merge only after every gate in the
-[operating model](CODEX_OPERATING_MODEL.md) passes, including exact-head
-local/independent evidence, both required PR-specific hosted checks, current
-protected main, trusted PR origin, clean candidate and fresh decisive PR state.
-Immediately re-read state before merge, stop/reconcile on changed facts and
-inspect GitHub before any retry after an ambiguous result. Verify actual merged
-state, squash SHA and unchanged protection before continuing an already
-authorized dependent Goal. Class C and future authority-expanding governance
-remain human-only. This governance PR itself requires manual owner squash merge;
-the new permission takes effect only when it is present on protected main.
+The [operating model](CODEX_OPERATING_MODEL.md#new-prs-under-the-owners-d59-decision)
+selects the merge contract by PR creation time. V2 governs older PRs. Once the
+owner personally merges D59 on protected main, ChatGPT and Codex may merge new
+PRs with required current-head PR CI as the sole project gate. Use the normal
+protected squash action with its head precondition. Owner-only decisions,
+explicit reservations and the task's delivery requirements continue to apply.
 [V2 completion evidence](CODEX_AUTOMERGE_GOVERNANCE_REPORT.md) records observed
 gates and the transition separately from synthetic guard outcomes.
 

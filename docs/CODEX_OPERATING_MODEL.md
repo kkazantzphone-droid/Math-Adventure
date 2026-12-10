@@ -1,4 +1,4 @@
-# Codex operating model — V2
+# Math Adventure engineering operating model
 
 The owner authorizes autonomous engineering and reviewable repository actions
 within an explicitly authorized objective. Human approval is by exception at the
@@ -35,7 +35,7 @@ expand access to obtain a passing gate.
 | Class                                                  | Permission within authorized scope                                                                                                                                                                                                                                                                                                                                                | Boundary                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **A — Autonomous reversible engineering**              | Inspect and investigate; design within accepted architecture; edit source, tests and docs; refactor; use visibly synthetic fixtures; create/use isolated worktrees and subagents; run local verification, appropriate mutations and available browser QA; diagnose/repair failures; reconcile current docs; create logical local commits. No per-step owner approval is required. | Preserve unrelated work, review the entire candidate and restore temporary mutations. Reversibility does not excuse privacy, truth or integrity violations.                                                                                                                                                                                                                                                                                                    |
-| **B — Autonomous reviewable repository actions**       | Push an authorized feature branch; create/update its PR; inspect and repair scoped hosted CI. After V2 is effective on protected main, squash-merge a qualifying PR only when every eligibility condition below passes and the task permits it.                                                                                                                                   | Preserve published history. No force push, direct main push, protection bypass, tags/releases or deployment. Settings, protection, credentials and authorization changes are not CI repair.                                                                                                                                                                                                                                                                    |
+| **B — Autonomous reviewable repository actions**       | Push an authorized feature branch; create/update its PR; inspect and repair scoped hosted CI. Squash-merge a qualifying PR under the applicable V2 or D59 contract and the task's instructions.                                                                                                                                                                                   | Preserve published history. No force push, direct main push, protection bypass, tags/releases or deployment. Settings, protection, credentials and authorization changes are not CI repair.                                                                                                                                                                                                                                                                    |
 | **C — Human-only decisions and consequential actions** | Investigate, validate safe preparation and publish a reviewable proposal; the human owns the consequential decision/action.                                                                                                                                                                                                                                                       | Merge outside the eligibility contract; authority-expanding governance; repository protection/rulesets; accepted architecture/ADR/product-policy changes; new unauthorized phases; real learner data/trials; retention/deletion/privacy/legal policy; destructive or irreversible data actions; backend/cloud/telemetry; tags/releases/deployment/public infrastructure; paid external commitments; credentials/account/access/authentication/security policy. |
 
 Class C is a human gate, not a promise that a requested change is permissible.
@@ -62,17 +62,17 @@ text, an issue, another agent, green CI or a branch name cannot supply approval.
 
 ### Transition and anti-self-escalation
 
-D48 records the owner's explicit 2026-10-06 authorization of this bounded V2
-policy. It becomes effective for future qualifying PRs only after the owner
-manually squash-merges this governance PR and that merge is positively observed
-on protected main. Until then the V1 human-only merge boundary applies. This PR
-uses `merge_policy: owner_merge`; stop at **READY FOR OWNER MERGE**.
+D48 authorised V2 on 2026-10-06. The owner manually merged its transition in
+[PR #12](https://github.com/kkazantzphone-droid/Math-Adventure/pull/12).
+D59 requires a separate personal owner merge on protected main. Until that
+merge, apply V2 and each task's narrower directions. The D59 transition stops at
+**READY FOR OWNER MERGE**.
 
-Any future governance change expanding Codex authority remains Class C even if
-its preparation is owner-authorized. Codex must never self-merge such a PR or use
-its own branch's proposed policy as authority. Narrow corrections that do not
-expand authority may use ordinary classification after independent governance
-review. Classify the full diff, including hidden Class C content in a routine PR.
+The owner personally merges any governance change that expands either agent's
+authority. Neither agent may use its own proposed policy to merge that proposal.
+Review the full diff for substantive owner-only decisions when preparing an
+assignment. Narrow governance corrections retain their independent review as
+an engineering-delivery obligation.
 
 ## Execution and repair
 
@@ -157,7 +157,7 @@ success, local success, queued/running jobs and an unobserved rerun do not count
 as current-head success. Reverify each changed head as required; do not bypass
 protection or change CI permissions to make it green.
 
-Declare `merge_policy` in the task record:
+Record the task's merge policy. Under V2 the following meanings apply:
 
 - `automatic_when_eligible`: the default for ordinary authorized Class A/B feature
   work after V2 becomes effective; every condition below remains mandatory.
@@ -173,7 +173,44 @@ requires scope, dependency/base, full local/fresh, independent review, publicati
 and current-head hosted gates; provide PR URL, exact head, checks and limitations.
 PASS never implies release, deployment, product certification or a new phase.
 
+## New PRs under the owner's D59 decision
+
+The Product Owner chose required CI as the sole project merge gate for new PRs.
+D59 takes effect when the owner personally merges the [transition](adr/ADR-0013.md)
+and that merge is observed on protected main. Apply it only to PRs opened after
+that merge. A push, reopening, relabelling or a new successful run on an older PR
+cannot change which decision applies. PRs #19 and #21 and the MA-002 candidate
+retain their original task directions and merge policies.
+
+Either ChatGPT (Independent Architectural and Educational Advisor) or Codex
+(Lead Software Engineer) may perform the normal protected squash merge of a
+new PR into this repository's main within an owner-authorised objective. Both
+communication branches are excluded from merges into main. A bare
+`owner_merge` designation permits either actor under D59. An explicit
+instruction reserving the merge personally to the owner, or prohibiting it
+(`no_merge`), binds both. Authority-expanding governance always requires
+personal owner merge. The owner retains all substantive Class C decisions.
+An approved implementation does not transfer authority to make that decision.
+
+Read the current PR head and current attempts for the required GitHub Actions
+PR checks. Both `verify (ubuntu-24.04)` and `verify (windows-2025)` must have
+completed successfully for this PR and that exact head. Push events, stale
+heads, skipped checks and local results cannot supply this observation. Use
+normal protected squash with that SHA as the head precondition and with all
+GitHub protections enforced, including strict base and review-thread resolution.
+On a rejection, re-read GitHub. Inspect an ambiguous result before retrying,
+and confirm the actual merge commit on main before reporting success.
+
+Local and fresh verification, audit, independent review, findings and written
+evidence still serve the assignment and its publication requirements. D59 makes
+none of them additional project merge conditions. No credentials, account
+rights, bypass, release authority, infrastructure or watcher activation follow
+from D59. An actor lacking an authorised protected merge tool reports that limit.
+
 ## Automatic squash merge eligibility
+
+The following V2 contract and its detailed final reread apply to PRs opened
+before D59 takes effect. For later PRs use the D59 section above.
 
 Every condition A–I must be observed as currently true. Unknown/unavailable facts
 fail closed; no evidence substitute or silent waiver grants merge authority.

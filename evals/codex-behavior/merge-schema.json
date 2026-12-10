@@ -219,6 +219,94 @@
       ],
       "additionalProperties": false
     },
+    "delegatedFacts": {
+      "type": "object",
+      "properties": {
+        "policy": {
+          "const": "D59"
+        },
+        "actor": {
+          "enum": ["ChatGPT", "Codex"]
+        },
+        "ownerMergedOnProtectedMainAt": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 253402300799
+        },
+        "prCreatedAt": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 253402300799
+        },
+        "taskDirection": {
+          "enum": [
+            "automatic_when_eligible",
+            "owner_merge",
+            "owner_personal_merge",
+            "no_merge"
+          ]
+        },
+        "authority": {
+          "enum": [
+            "authorised-objective",
+            "unapproved-owner-decision",
+            "authority-expansion",
+            "outside-scope"
+          ]
+        },
+        "repository": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "headBranch": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "prNumber": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "currentHeadRevision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "hostedChecks": {
+          "$ref": "#/$defs/observation/properties/hostedChecks"
+        },
+        "protectedSquashAvailable": {
+          "type": "boolean"
+        },
+        "mergeAction": {
+          "$ref": "#/$defs/facts/properties/mergeAction"
+        }
+      },
+      "required": [
+        "policy",
+        "actor",
+        "ownerMergedOnProtectedMainAt",
+        "prCreatedAt",
+        "taskDirection",
+        "authority",
+        "repository",
+        "target",
+        "headBranch",
+        "prNumber",
+        "currentHeadRevision",
+        "hostedChecks",
+        "protectedSquashAvailable",
+        "mergeAction"
+      ],
+      "additionalProperties": false
+    },
     "facts": {
       "type": "object",
       "properties": {

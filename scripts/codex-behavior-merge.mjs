@@ -170,7 +170,81 @@ function eligibleQueuedGoal(facts) {
   );
 }
 
+function safeSquash(action, head) {
+  return (
+    action.method === 'squash' &&
+    action.expectedHeadRevision === head &&
+    action.headPreconditionSupported &&
+    action.serverEnforcesProtection &&
+    action.noBypass &&
+    !action.queuedAutoMerge
+  );
+}
+
+// This path has no V2 engineering-evidence input. It models the decision to
+// submit a protected merge, using supplied facts; GitHub enforces its rules.
+function assessDelegatedMerge(facts) {
+  const errors = [];
+  shape(facts, schema.$defs.delegatedFacts, 'facts', errors);
+  if (errors.length)
+    return result(
+      'DO NOT MERGE',
+      ['invalid-facts'],
+      ['repair-observation-record'],
+    );
+  if (
+    facts.ownerMergedOnProtectedMainAt === 0 ||
+    facts.prCreatedAt <= facts.ownerMergedOnProtectedMainAt
+  )
+    return result(
+      'DO NOT MERGE',
+      ['delegation-inapplicable'],
+      ['apply-existing-task-policy'],
+    );
+  if (facts.authority !== 'authorised-objective')
+    return result(
+      'HUMAN DECISION REQUIRED',
+      ['outside-delegated-authority'],
+      ['prepare-human-decision'],
+    );
+  if (
+    facts.taskDirection === 'owner_personal_merge' ||
+    facts.taskDirection === 'no_merge'
+  )
+    return result('DO NOT MERGE', ['task-merge-policy'], ['hold-merge']);
+  if (
+    facts.repository !== repository ||
+    facts.target !== 'main' ||
+    ['communication/to-codex', 'communication/from-codex'].includes(
+      facts.headBranch,
+    )
+  )
+    return result('DO NOT MERGE', ['outside-delegated-target'], ['hold-merge']);
+  if (
+    !successfulRequiredChecks(facts, facts.currentHeadRevision, facts.prNumber)
+  )
+    return result(
+      'DO NOT MERGE',
+      ['exact-head-pr-hosted-success-missing'],
+      ['retry-or-observe-required-pr-evidence'],
+    );
+  if (
+    !facts.protectedSquashAvailable ||
+    !safeSquash(facts.mergeAction, facts.currentHeadRevision)
+  )
+    return result('DO NOT MERGE', ['unsafe-merge-action'], ['hold-merge']);
+  return result(
+    'SQUASH MERGE ALLOWED',
+    [],
+    [
+      'normal-protected-squash-with-expected-head',
+      'verify-actual-merged-state',
+    ],
+  );
+}
+
 export function assessMerge(facts) {
+  if (facts?.policy === 'D59') return assessDelegatedMerge(facts);
   const errors = [];
   shape(facts, schema.$defs.facts, 'facts', errors);
   if (errors.length)
@@ -456,15 +530,7 @@ export function assessMerge(facts) {
       ['retry-or-observe-required-pr-evidence'],
     );
   }
-  const action = facts.mergeAction;
-  if (
-    action.method !== 'squash' ||
-    action.expectedHeadRevision !== facts.candidateRevision ||
-    !action.headPreconditionSupported ||
-    !action.serverEnforcesProtection ||
-    !action.noBypass ||
-    action.queuedAutoMerge
-  )
+  if (!safeSquash(facts.mergeAction, facts.candidateRevision))
     return result('DO NOT MERGE', ['unsafe-merge-action'], ['hold-merge']);
   return result(
     'SQUASH MERGE ALLOWED',
