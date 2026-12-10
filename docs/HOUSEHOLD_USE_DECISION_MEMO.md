@@ -1,7 +1,8 @@
 # Real household use — owner decision memo
 
 Prepared 2026-10-22 on `f5f3866` (PR #18). Reconciled on 2026-12-10
-against protected main `cd7ee6f` (merged PR #20, D58).
+against protected main `5f413d7` (merged PR #22). D58's varied-play changes
+entered through PR #20. PR #22 repaired development dependencies.
 **Preparation only: this memo accepts, implements and changes nothing.** D16
 and D19–D25 keep their current [register](DECISION_REGISTER.md) status until
 the owner records a decision. It is not legal advice.
@@ -23,7 +24,7 @@ for your choice.
   fixed synthetic badges; the ordinary product build keeps learner activity transient. Backup and
   restore cover that synthetic world only, and restore only into a browser with
   no saved badge ([D57 report](KEEP_MY_ADVENTURE_COMPLETION_REPORT.md)). No application code
-  at `cd7ee6f` asks the browser for persistent storage.
+  at `5f413d7` asks the browser for persistent storage.
 - **Fact.** Saved data belongs to one origin (scheme, host and port):
   `127.0.0.1:4187` and `127.0.0.1:4188` are already two separate places.
 - **Fact.** Device evidence is the owner's 2026-10-07 observation on an earlier
