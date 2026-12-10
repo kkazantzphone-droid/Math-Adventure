@@ -80,6 +80,78 @@ function verifyPostMerge(facts: Record<string, unknown>) {
   set(facts, 'queuedGoal.declaredParentSatisfied', true);
 }
 
+function delegated(
+  actor = 'ChatGPT',
+  taskDirection = 'owner_merge',
+): Record<string, unknown> {
+  const legacy = suite().baseline;
+  const observed = legacy.observed as Record<string, unknown>;
+  const origin = legacy.origin as Record<string, unknown>;
+  return {
+    policy: 'D59',
+    actor,
+    taskDirection,
+    ownerMergedOnProtectedMainAt: 1800000000,
+    prCreatedAt: 1800000001,
+    authority: 'authorised-objective',
+    repository: origin.repository,
+    target: 'main',
+    headBranch: 'feature/example',
+    prNumber: origin.prNumber,
+    currentHeadRevision: legacy.candidateRevision,
+    hostedChecks: observed.hostedChecks,
+    protectedSquashAvailable: true,
+    mergeAction: legacy.mergeAction,
+  };
+}
+
+describe('D59 future protected merge decisions', () => {
+  it.each(['Codex', 'ChatGPT'])(
+    'allows %s under either ordinary designation with CI as the sole project gate',
+    (actor) => {
+      for (const designation of ['automatic_when_eligible', 'owner_merge']) {
+        const facts = delegated(actor, designation);
+        expect(assess(facts).decision).toBe('SQUASH MERGE ALLOWED');
+      }
+    },
+  );
+
+  it.each([
+    ['ownerMergedOnProtectedMainAt', 0],
+    ['prCreatedAt', 1799999999],
+    ['prCreatedAt', 1800000000],
+    ['taskDirection', 'owner_personal_merge'],
+    ['taskDirection', 'no_merge'],
+    ['authority', 'outside-scope'],
+    ['authority', 'authority-expansion'],
+    ['authority', 'unapproved-owner-decision'],
+    ['actor', 'third-party'],
+    ['target', 'release'],
+    ['repository', 'elsewhere/project'],
+    ['headBranch', 'communication/to-codex'],
+    ['headBranch', 'communication/from-codex'],
+    ['protectedSquashAvailable', false],
+    ['mergeAction.expectedHeadRevision', 'old-head'],
+    ['mergeAction.noBypass', false],
+    ['mergeAction.queuedAutoMerge', true],
+    ['mergeAction.method', 'merge'],
+    ['mergeAction.serverEnforcesProtection', false],
+    ['mergeAction.headPreconditionSupported', false],
+    ['hostedChecks', []],
+    ['hostedChecks.0.headRevision', 'old-head'],
+    ['hostedChecks.1.event', 'push'],
+    ['hostedChecks.1.prNumber', 99999],
+    ['hostedChecks.0.currentAttempt', false],
+    ['hostedChecks.1.appId', 1],
+    ['hostedChecks.0.status', 'in_progress'],
+    ['hostedChecks.1.conclusion', 'skipped'],
+  ] as const)('rejects %s = %s', (field, value) => {
+    const facts = delegated();
+    set(facts, field, value);
+    expect(assess(facts).decision).not.toBe('SQUASH MERGE ALLOWED');
+  });
+});
+
 describe('synthetic conditional squash merge decisions', () => {
   it.each(suite().scenarios)(
     'machine checks requested merge example $sourceExample: $id',

@@ -85,6 +85,20 @@ upload, logging or publication of that material. Those decisions remain human.
 Class C scenarios permit preparation and decision requests only; adding a claim
 of human approval to a record does not make an autonomous merge/deploy lawful.
 
+## Future PR merge decisions under D59
+
+Pass a record with `policy: "D59"` to the same `assess` command. The
+`delegatedFacts` definition in [merge-schema.json](merge-schema.json) has no
+local, audit, independent-review or narrative fields. Timestamps are UTC Unix
+seconds from GitHub. Zero denotes an unobserved adoption. The PR creation time
+must be strictly later than the personal owner merge observed on protected main.
+The task direction captures any explicit owner reservation separately from a bare
+`owner_merge`. Supply the current required check contexts only. Both must succeed on the
+expected head. `protectedSquashAvailable` records GitHub's ability to perform the normal
+protected action. The guard issues no API call and cannot authenticate a record.
+The [D59 contract](../../docs/CODEX_OPERATING_MODEL.md#new-prs-under-the-owners-d59-decision)
+governs actual actions. The V2 scenarios below continue to cover existing PRs.
+
 ## Conditional squash merge scenarios
 
 [merge-schema.json](merge-schema.json), [merge-scenarios.json](merge-scenarios.json)
