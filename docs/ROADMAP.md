@@ -1,7 +1,5 @@
 # Roadmap
 
-The owner directed [D59](adr/ADR-0013.md) for merge handling of future PRs after personal owner adoption. It is an engineering workflow decision; product scope and milestones continue under their own authorisations.
-
 Current owner Goal D58 is [Varied play](VARIED_PLAY_DESIGN.md): it repairs the
 workflow seeds that made every comparison equal and every array square, and
 varies the pictures children count, without new activities or policy. Merged
