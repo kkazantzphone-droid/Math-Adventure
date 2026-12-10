@@ -1,5 +1,19 @@
 # Decision register
 
+On 2026-12-10 the owner requested a playable continuation of the Infinity Galaxy story. The next chapter follows the four-world Infinity Gate to Tideglass Lighthouse. It uses the existing difficulty, local flight slots and draft languages. The [game guide](INFINITY_GALAXY_FIRST_MISSION.md#beyond-the-infinity-gate) describes the route and controls.
+
+On 2026-12-10 the owner requested a directly launchable game with a continuous
+adventure, goals, saved progress and challenges for a broad age range. The private
+Windows x64 game embeds the existing React client, stores three independent
+anonymous game positions on the device and runs the same deterministic rules as
+the other entries. The owner chose the gameplay objective. Windows was selected
+as the delivery target for this build. Playtesting, public release and household
+assessment policies remain separate decisions. See the [game guide](INFINITY_GALAXY_FIRST_MISSION.md).
+
+On 2026-12-10 the owner requested motion in the existing illustrated Infinity Galaxy mission. The [mission guide](INFINITY_GALAXY_FIRST_MISSION.md) records the flight, cargo, telescope and atlas interactions, the scene motion switch and browser evidence. This change covers the presentation of that mission. The effect on children's interest is an open user-experience question.
+
+The owner also reported that the star illustration appeared to stop at ten. The [atlas correction](INFINITY_GALAXY_FIRST_MISSION.md#reading-the-star-map) gives all 19 existing scales a distinct picture and a visible key at the larger scales.
+
 Current Goal **D58**, owner-commissioned 2026-10-23, authorizes
 [Varied play](VARIED_PLAY_DESIGN.md): the owner found the accepted interface
 monotonous because every comparison showed equal groups. Workflow seeds v1

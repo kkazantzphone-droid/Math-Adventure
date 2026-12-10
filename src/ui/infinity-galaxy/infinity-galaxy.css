@@ -1,0 +1,363 @@
+.infinity-galaxy {
+  --galaxy-ink: #f2f4ff;
+  --galaxy-gold: #ffe2a5;
+  --galaxy-teal: #b7f4e3;
+  inline-size: min(100%, 64rem);
+  min-inline-size: 0;
+  margin-inline: auto;
+  color: var(--galaxy-ink);
+  overflow-wrap: anywhere;
+}
+.infinity-galaxy .galaxy-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  flex-wrap: wrap;
+  margin-block-end: 0.85rem;
+}
+.infinity-galaxy .galaxy-header :is(h1, h2) {
+  margin: 0;
+  color: var(--galaxy-ink);
+  font-size: clamp(1.55rem, 3.8vw, 2.45rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+.infinity-galaxy button {
+  max-inline-size: 100%;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  border: 1px solid #8da7c3;
+  border-radius: 0.7rem;
+  padding: 0.55rem 0.85rem;
+  color: var(--galaxy-ink);
+  background: #142a46;
+  font: inherit;
+  line-height: 1.3;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.infinity-galaxy :is(button, .galaxy-scene):focus-visible {
+  outline: 3px solid #fff3ae;
+  outline-offset: 3px;
+  z-index: 4;
+}
+.galaxy-scene {
+  position: relative;
+  isolation: isolate;
+  inline-size: 100%;
+  aspect-ratio: 2 / 1;
+  overflow: clip;
+  border: 1px solid #7192b1;
+  border-radius: 1.15rem;
+  background: #0e2343;
+}
+.galaxy-painting {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+.infinity-galaxy button.galaxy-hotspot {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: end center;
+  width: 26%;
+  height: 45%;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 15%;
+  background: transparent;
+  box-shadow: none;
+  font-family: system-ui, sans-serif;
+  font-size: clamp(15px, 2vw, 21px);
+  line-height: 1;
+}
+.galaxy-hotspot span {
+  display: grid;
+  place-items: center;
+  width: 1.65em;
+  aspect-ratio: 1;
+  border: 1px solid #ccebdc;
+  border-radius: 50%;
+  color: #e8fff8;
+  background: #122744;
+}
+.galaxy-hotspot[data-galaxy-hotspot='dock'] {
+  left: 17%;
+  top: 67%;
+}
+.galaxy-hotspot[data-galaxy-hotspot='moon'] {
+  left: 48%;
+  top: 48%;
+}
+.galaxy-hotspot[data-galaxy-hotspot='observatory'] {
+  left: 82%;
+  top: 62%;
+}
+.infinity-galaxy .galaxy-hotspot[aria-pressed='true'] span {
+  border: 4px double #fff4d7;
+  background: #593c17;
+  color: #fff3c4;
+}
+.galaxy-workshop-glow,
+.galaxy-telescope-glow {
+  position: absolute;
+  width: 15%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse,
+    #fff4bfbd,
+    #ffca7759 28%,
+    transparent 68%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.galaxy-workshop-glow {
+  left: 14%;
+  top: 62%;
+}
+.galaxy-telescope-glow {
+  width: 24%;
+  left: 84%;
+  top: 48%;
+}
+.galaxy-ship {
+  position: absolute;
+  z-index: 3;
+  width: clamp(54px, 15%, 128px);
+  aspect-ratio: 1.35;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+}
+.galaxy-ship img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 3px #061521c2);
+}
+.galaxy-item {
+  display: inline-block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.galaxy-item.empty {
+  border: 1px dashed #b6c8df;
+  border-radius: 50%;
+}
+.galaxy-item.spark,
+.galaxy-item.lantern {
+  border: 2px solid #fff1c8;
+  background: #ffce68;
+  box-shadow: 0 0 8px #fff3ad;
+}
+.galaxy-item.spark {
+  width: 12px;
+  height: 12px;
+  margin-inline: 2px;
+  transform: rotate(45deg);
+}
+.galaxy-item.lantern {
+  height: 19px;
+  border-block: 4px solid #e8f4ff;
+  border-radius: 5px;
+  background: #ffbe54;
+}
+.galaxy-ship .galaxy-item {
+  position: absolute;
+  bottom: 4%;
+  right: 12%;
+}
+.galaxy-moon-spark {
+  position: absolute;
+  left: 54%;
+  top: 43%;
+  color: #fff3ac;
+  font-size: clamp(18px, 3vw, 34px);
+  line-height: 1;
+  text-shadow:
+    0 0 6px #fff,
+    0 0 12px #ffd759;
+  pointer-events: none;
+}
+.galaxy-comet {
+  position: absolute;
+  z-index: 1;
+  left: 60%;
+  top: 15%;
+  width: 23%;
+  height: clamp(5px, 1vw, 11px);
+  border-radius: 95% 100% 100% 15%;
+  background: linear-gradient(90deg, transparent, #7aeee9 65%, #fff8cc);
+  transform: rotate(-18deg);
+  filter: drop-shadow(0 0 6px #78dfff);
+  pointer-events: none;
+}
+.galaxy-comet::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: clamp(12px, 2vw, 23px);
+  aspect-ratio: 1;
+  transform: translate(35%, -50%);
+  background: #fff9c9;
+  border-radius: 50%;
+  box-shadow: 0 0 18px 4px #fff9a4;
+}
+.galaxy-keyboard-hint {
+  margin: 0;
+  padding: 0.35em 0.7em;
+  color: white;
+  background: #10233d;
+  font-size: 0.875em;
+}
+.galaxy-scene:not(:focus-visible) + .galaxy-keyboard-hint {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  padding: 0;
+}
+.galaxy-destinations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 0.5rem;
+  margin-block: 0.65rem 1rem;
+}
+.infinity-galaxy .galaxy-destinations button[aria-pressed='true'] {
+  border: 3px double var(--galaxy-gold);
+  background: #46371e;
+  color: #fff1cc;
+}
+.galaxy-console {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.7rem 1.4rem;
+  padding: clamp(0.75rem, 2.6vw, 1.5rem);
+  border: 1px solid #6889a4;
+  border-radius: 1rem;
+  background: linear-gradient(120deg, #19334d, #12253e);
+}
+.galaxy-story strong {
+  font-size: 1.15em;
+  color: var(--galaxy-gold);
+}
+.galaxy-story p {
+  margin: 0.35em 0 0;
+}
+.galaxy-observation {
+  color: #c7dee9;
+}
+.infinity-galaxy .galaxy-interact {
+  border: 2px solid #c0fae4;
+  background: var(--galaxy-teal);
+  color: #10382f;
+  font-weight: 700;
+}
+.galaxy-inventory {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.5rem;
+  padding-block-start: 0.65rem;
+  border-block-start: 1px solid #5b778e;
+  color: #e1edf6;
+}
+.galaxy-cargo-label,
+.galaxy-station-count {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.galaxy-stock-dots {
+  display: grid;
+  grid-template-columns: repeat(5, 6px);
+  gap: 3px;
+}
+.galaxy-stock-dots i {
+  width: 6px;
+  height: 6px;
+  border: 1px solid #cfdae6;
+  border-radius: 50%;
+}
+.galaxy-stock-dots i[data-filled='true'] {
+  border-color: #ffe7b6;
+  background: #ffe7b6;
+}
+.infinity-galaxy .galaxy-atlas-toggle {
+  margin-block: 0.85rem;
+}
+.galaxy-lantern-case {
+  grid-column: 1 / -1;
+}
+.galaxy-lantern-case summary {
+  inline-size: fit-content;
+  min-block-size: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #8da7c3;
+  border-radius: 0.7rem;
+  color: #ffe2a5;
+  background: #142a46;
+  cursor: pointer;
+}
+.galaxy-lantern-case summary:focus-visible {
+  outline: 3px solid #fff3ae;
+  outline-offset: 3px;
+}
+.galaxy-lantern-case p {
+  margin: 0.5rem 0 0;
+}
+.galaxy-open-lantern {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.45rem;
+  inline-size: min(100%, 12rem);
+  margin-block-start: 1rem;
+  padding: 0.7rem;
+  border: 2px solid #dbc592;
+  border-block-width: 5px;
+  border-radius: 0.6rem;
+  background: #342d32;
+}
+.galaxy-open-lantern i {
+  display: block;
+  aspect-ratio: 1;
+  border: 2px solid #fff0c1;
+  border-radius: 50%;
+  background: #f7c65a;
+}
+@media (max-width: 650px) {
+  .galaxy-console {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (forced-colors: active) {
+  .infinity-galaxy .galaxy-hotspot[aria-pressed='true'],
+  .infinity-galaxy .galaxy-destinations button[aria-pressed='true'] {
+    border-color: Highlight;
+    border-style: double;
+  }
+  .infinity-galaxy :is(button, .galaxy-scene):focus-visible {
+    outline-color: Highlight;
+  }
+  .galaxy-stock-dots i[data-filled='true'] {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

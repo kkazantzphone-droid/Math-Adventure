@@ -1,0 +1,185 @@
+/* Removing a transition declaration leaves transition-property at 'all'.
+   Explicitly cancel in-flight transitions when the motion rules stop matching. */
+.infinity-galaxy *,
+.infinity-galaxy ::before,
+.infinity-galaxy ::after {
+  transition-property: none;
+}
+
+.infinity-galaxy .galaxy-header :is(h1, h2) {
+  margin-inline-end: auto;
+}
+
+.infinity-galaxy .galaxy-motion-toggle {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.galaxy-motion-switch {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  inline-size: 1.8em;
+  block-size: 1.05em;
+  padding: 0.12em;
+  border: 1px solid currentColor;
+  border-radius: 1em;
+}
+
+.galaxy-motion-switch::before {
+  content: '';
+  block-size: 100%;
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.galaxy-motion-toggle[aria-pressed='true'] .galaxy-motion-switch {
+  justify-content: flex-end;
+  background: var(--galaxy-teal);
+  color: #173a39;
+}
+
+.galaxy-motion-toggle[aria-disabled='true'] {
+  cursor: default;
+}
+
+.galaxy-atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* A ribbon of nebula above the moon and a beacon cast from the dock lamp. */
+.galaxy-atmosphere::before,
+.galaxy-atmosphere::after {
+  content: '';
+  position: absolute;
+}
+
+.galaxy-atmosphere::before {
+  inset: -10% -12% 48%;
+  background:
+    radial-gradient(
+      ellipse at 50% -23%,
+      transparent 55%,
+      #78e1ed3b 61%,
+      #5ddace49 63%,
+      #83a2fa17 67%,
+      transparent 71%
+    ),
+    radial-gradient(
+      ellipse at 56% -19%,
+      transparent 57%,
+      #a69deb29 65%,
+      transparent 72%
+    );
+  mask-image: radial-gradient(ellipse, black 23%, transparent 68%);
+  transform: rotate(-9deg);
+}
+
+.galaxy-atmosphere::after {
+  left: 20.6%;
+  top: 57.4%;
+  width: 23%;
+  height: 23%;
+  background: conic-gradient(
+    from 76deg at 0% 50%,
+    transparent,
+    #ffe49f32 6deg,
+    #fff0c480 13deg,
+    #ffe5ac30 20deg,
+    transparent 27deg
+  );
+  mask-image: linear-gradient(90deg, black, transparent 96%);
+  transform-origin: left center;
+  transform: translateY(-50%) rotate(-14deg);
+}
+
+.galaxy-scan {
+  position: absolute;
+  width: 18%;
+  aspect-ratio: 1;
+  border: 2px solid #c1fff4;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    transparent 55%,
+    #9cf7ed40 68%,
+    transparent 71%
+  );
+  box-shadow: 0 0 0.6em #a0f4e980;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.galaxy-scan[data-scan='dock'] {
+  left: 14%;
+  top: 63%;
+}
+
+.galaxy-scan[data-scan='moon'] {
+  left: 48%;
+  top: 50%;
+}
+
+.galaxy-scan[data-scan='observatory'] {
+  left: 84%;
+  top: 49%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .infinity-galaxy[data-motion='on'] .galaxy-atmosphere::before {
+    animation: harbour-aurora 12s ease-in-out infinite alternate;
+  }
+
+  .infinity-galaxy[data-motion='on'] .galaxy-atmosphere::after {
+    animation: harbour-beacon 5s ease-in-out infinite alternate;
+  }
+
+  .infinity-galaxy[data-motion='on'] .galaxy-hover {
+    animation: harbour-hover 3.2s ease-in-out infinite alternate;
+  }
+
+  .infinity-galaxy[data-motion='on'] .galaxy-scan {
+    transition:
+      opacity 950ms ease-in,
+      transform 950ms ease-out;
+
+    @starting-style {
+      opacity: 0.85;
+      transform: translate(-50%, -50%) scale(0.18);
+    }
+  }
+}
+
+@keyframes harbour-aurora {
+  from {
+    transform: translate(-5%, -2%) rotate(-12deg);
+  }
+  to {
+    transform: translate(6%, 5%) rotate(-3deg);
+  }
+}
+
+@keyframes harbour-beacon {
+  from {
+    transform: translateY(-50%) rotate(-29deg);
+  }
+  to {
+    transform: translateY(-50%) rotate(-4deg);
+  }
+}
+
+@keyframes harbour-hover {
+  from {
+    transform: translateY(2%) rotate(-1deg);
+  }
+  to {
+    transform: translateY(-4%) rotate(1deg);
+  }
+}

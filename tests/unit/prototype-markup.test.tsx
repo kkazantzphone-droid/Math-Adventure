@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { Children, isValidElement } from 'react';
 import type { ReactNode } from 'react';
 import { describe, expect, it } from 'vitest';
+import { galaxyCopy } from '../../src/presentation/localisation/infinity-galaxy-copy';
 import { prototypeCopy } from '../../src/ui/prototype/copy';
 import type { PrototypeCopy } from '../../src/ui/prototype/copy';
 import { App } from '../../src/ui/App';
@@ -25,6 +26,7 @@ const actions: readonly PrototypeAction[] = [
   { type: 'openActivity', activity: 'number' },
   { type: 'openActivity', activity: 'shape' },
   { type: 'openExplore' },
+  { type: 'openGalaxy' },
   { type: 'showHint' },
   ...['four', 'five', 'six', 'triangle', 'square', 'rectangle'].map(
     (choiceId): PrototypeAction => ({ type: 'choose', choiceId }),
@@ -111,8 +113,10 @@ function buttons(
   );
 }
 
+type ScriptedState = Exclude<PrototypeState, { readonly screen: 'galaxy' }>;
+
 function expectedControls(
-  state: PrototypeState,
+  state: ScriptedState,
   copy: PrototypeCopy,
 ): readonly string[] {
   switch (state.screen) {
@@ -130,11 +134,16 @@ function expectedControls(
     case 'success':
       return [copy.back, copy.home, copy.continue];
     case 'explore':
-      return [copy.back, copy.home, ...copy.representations];
+      return [
+        copy.back,
+        copy.home,
+        galaxyCopy(copy.locale).title,
+        ...copy.representations,
+      ];
   }
 }
 
-function expectedHeading(state: PrototypeState, copy: PrototypeCopy): string {
+function expectedHeading(state: ScriptedState, copy: PrototypeCopy): string {
   switch (state.screen) {
     case 'badges':
       return copy.badgesHeading;
@@ -151,7 +160,7 @@ function expectedHeading(state: PrototypeState, copy: PrototypeCopy): string {
   }
 }
 
-function expectedActions(state: PrototypeState): readonly PrototypeAction[] {
+function expectedActions(state: ScriptedState): readonly PrototypeAction[] {
   const back: PrototypeAction = { type: 'back' };
   const home: PrototypeAction = { type: 'home' };
   switch (state.screen) {
@@ -183,6 +192,7 @@ function expectedActions(state: PrototypeState): readonly PrototypeAction[] {
       return [
         back,
         home,
+        { type: 'openGalaxy' },
         ...(['multiply', 'square', 'root'] as const).map(
           (representation): PrototypeAction => ({
             type: 'selectRepresentation',
@@ -225,9 +235,37 @@ function languageNeutralStructure(markup: string): string {
     .replace(/>[^<]*</g, '><');
 }
 
-const states = reachableStates();
+const reachable = reachableStates();
+const states = reachable.filter((state) => state.screen !== 'galaxy');
 
 describe('actual child-facing SSR semantics across the reachable flow', () => {
+  it('opens the galaxy from every Explore representation and badge, with working Back and Home actions', () => {
+    const galaxyStates = reachable.filter((state) => state.screen === 'galaxy');
+    expect(galaxyStates).toHaveLength(8);
+    for (const state of galaxyStates) {
+      expect(prototypeReducer(state, { type: 'back' })).toEqual({
+        ...state,
+        screen: 'explore',
+      });
+      expect(prototypeReducer(state, { type: 'home' })).toEqual({
+        screen: 'home',
+        badge: state.badge,
+      });
+      for (const language of ['el', 'en', 'de'] as const) {
+        const copy = prototypeCopy[language];
+        const markup = render(state, language);
+        expect(markup.match(/<h1\b/g)).toHaveLength(1);
+        expect(markup).toContain('data-galaxy-heading');
+        expect(markup).not.toContain('class="explore-panel"');
+        expect(
+          buttons(markup)
+            .slice(0, 2)
+            .map(({ name }) => name),
+        ).toEqual([copy.back, copy.home]);
+      }
+    }
+  });
+
   it('covers every badge, task, retry/hint, success and exploratory representation combination', () => {
     expect(states).toHaveLength(39);
     expect(new Set(states.map((state) => state.screen))).toEqual(
@@ -553,7 +591,7 @@ describe('actual child-facing SSR semantics across the reachable flow', () => {
         shown.indexOf('class="answer-choices"'),
       );
       expect(buttons(shown).map(({ name }) => name)).toEqual(
-        expectedControls(shownState, copy),
+        expectedControls(state, copy),
       );
     },
   );
@@ -616,7 +654,9 @@ describe('actual child-facing SSR semantics across the reachable flow', () => {
           { screen: 'explore', badge: 'triangle', representation },
           language,
         );
-        const controls = buttons(markup).slice(2);
+        const controls = buttons(markup).filter(
+          ({ tag }) => attribute(tag, 'class') === 'representation-button',
+        );
         expect(controls.map(({ name }) => name)).toEqual(copy.representations);
         expect(
           controls.map(({ tag }) => attribute(tag, 'aria-pressed')),
@@ -685,7 +725,9 @@ describe('actual child-facing SSR semantics across the reachable flow', () => {
       const first = render(initial, language);
       expect(
         buttons(first)
-          .slice(2)
+          .filter(
+            ({ tag }) => attribute(tag, 'class') === 'representation-button',
+          )
           .map(({ tag }) => attribute(tag, 'aria-pressed')),
       ).toEqual(['false', 'false', 'false']);
       expect(first).not.toMatch(
@@ -744,7 +786,9 @@ describe('actual child-facing SSR semantics across the reachable flow', () => {
           representation === 'root' ? 4 : 16,
         );
         expect(markup.match(/class="array-cell"/g)).toHaveLength(16);
-        const representationButtons = buttons(markup).slice(2);
+        const representationButtons = buttons(markup).filter(
+          ({ tag }) => attribute(tag, 'class') === 'representation-button',
+        );
         const pressed = representationButtons.find(
           ({ tag }) => attribute(tag, 'aria-pressed') === 'true',
         );
@@ -776,7 +820,9 @@ describe('actual child-facing SSR semantics across the reachable flow', () => {
         { screen: 'explore', badge: 'star', representation: 'root' },
         language,
       );
-      const root = buttons(markup)[4];
+      const root = buttons(markup).find(
+        ({ tag }) => attribute(tag, 'data-representation') === 'root',
+      );
       const content = root?.content ?? '';
       const cells = [
         ...content.matchAll(/<span\b([^>]*class="array-cell"[^>]*)>/g),
@@ -829,7 +875,9 @@ describe('actual child-facing SSR semantics across the reachable flow', () => {
         { screen: 'explore', badge: 'star', representation: 'root' },
         language,
       );
-      const root = buttons(markup)[4];
+      const root = buttons(markup).find(
+        ({ tag }) => attribute(tag, 'data-representation') === 'root',
+      );
       expect(root?.name).toBe(copy.rootArrayLabel);
       expect(attribute(root?.tag ?? '', 'aria-pressed')).toBe('true');
       expect(attribute(root?.tag ?? '', 'aria-describedby')).toBe(

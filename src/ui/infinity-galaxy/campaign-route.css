@@ -1,0 +1,99 @@
+.campaign-route {
+  margin: 0 0 0.85rem;
+  padding: clamp(0.85rem, 3vw, 1.4rem);
+  border: 1px solid #648898;
+  border-radius: 1rem;
+  background: linear-gradient(115deg, #163846, #132843 64%, #222b4a);
+}
+.campaign-brief {
+  display: flow-root;
+}
+.campaign-ferry {
+  float: inline-end;
+  inline-size: clamp(4rem, 11vw, 8rem);
+  aspect-ratio: 1.94;
+  margin: 0 0 0.4rem 0.8rem;
+  background: url('./art/rescue-ferry.webp') center / contain no-repeat;
+}
+.campaign-route .campaign-brief h2 {
+  margin: 0;
+  color: #ffe4a8;
+  font-size: clamp(1.3rem, 3.1vw, 2rem);
+  line-height: 1.14;
+}
+.campaign-brief p {
+  margin: 0.4rem 0 0;
+  max-inline-size: 64ch;
+  color: #f0f8ff;
+}
+.campaign-route ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.campaign-route li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3em;
+  padding-inline: 0.12em;
+  color: #cfdeed;
+  font-size: 0.86em;
+  line-height: 1.2;
+  text-align: center;
+}
+.campaign-route li + li::before {
+  content: '';
+  position: absolute;
+  inset-inline-end: calc(50% + 1.25em);
+  inset-block-start: 1.1em;
+  inline-size: calc(100% - 2.5em);
+  border-block-start: 1px dashed #8298ae;
+}
+.campaign-waypoint {
+  display: grid;
+  place-items: center;
+  inline-size: 2.2em;
+  aspect-ratio: 1;
+  border: 1px dashed #9cb1bf;
+  border-radius: 50%;
+  background: #102135;
+  font-family: system-ui, sans-serif;
+}
+.campaign-route [data-reached='true'] .campaign-waypoint {
+  border: 1px solid #abefdb;
+  background: #174e51;
+  color: #c6ffef;
+}
+.campaign-route [aria-current='step'] {
+  color: #ffecbb;
+  font-weight: 700;
+}
+.campaign-route [aria-current='step'] .campaign-waypoint {
+  border: 3px double #ffe4a8;
+  background: #4a3e27;
+}
+.infinity-galaxy .campaign-jump {
+  margin-block-start: 0.85rem;
+  border-color: #9acbbf;
+  color: #cdf6e9;
+}
+@media (max-width: 470px) {
+  .campaign-route ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6em;
+  }
+  .campaign-route li {
+    flex-direction: row;
+    text-align: start;
+  }
+  .campaign-waypoint {
+    flex: none;
+  }
+  .campaign-route li + li::before {
+    content: none;
+  }
+}

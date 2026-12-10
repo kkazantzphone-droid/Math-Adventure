@@ -1,5 +1,15 @@
 # Math Adventure
 
+**Play Infinity Galaxy on Windows x64.** Extract the supplied game ZIP,
+open **InfinityGalaxy.exe** and pick one of three save slots. **Start the story**
+begins at the sleeping observatory. Follow the comet, rescue a stranded ferry
+and light four world beacons to open the Infinity Gate. At the gate, choose
+**Follow the signal** to visit Tideglass Lighthouse and help Mara guide the
+lantern boats home. **Explore the four worlds**
+opens the star chart immediately. Return to the same slot to continue a flight
+or an unfinished puzzle. Each player can choose Explorer, Navigator or Captain.
+See the [game guide](docs/INFINITY_GALAXY_FIRST_MISSION.md) for controls and gameplay.
+
 Current synthetic chapter: **Build and take apart**, under owner Goal D55.
 Six new families connect making ten, missing parts, equal groups, inverse
 sharing, square-unit area and square sides. A visible journey offers experimental

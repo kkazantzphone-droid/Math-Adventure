@@ -12,6 +12,7 @@ export function speechForPrototypeState(
   state: PrototypeState,
   preferences: LanguagePreferences,
 ): UtterancePlan | null {
+  if (state.screen === 'galaxy') return null;
   let kind: SpeechKind = 'childInstructions';
   let locale = preferences.instructionLocale;
   if (state.screen === 'activity') {
