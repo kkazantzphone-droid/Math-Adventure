@@ -193,13 +193,13 @@ One qualified privacy review can cover areas 2–5 together.
 
 **H1 + R1 + P1 + I1/M1 + E1 + V1:** private use by one household on the owner's
 Windows PC, adaptation off until a parent turns it on, picture badges without
-names, bounded retention and parent-controlled backups. If you agree, record the
-choices as a new decision-register entry, obtain the reviews above, then
-commission the household-ready Goal: saving at the chosen origin; identity,
-retention, notices and settings; persistent storage and reminders;
-ordinary-product backup/restore with new IDs; and the V1 protocol. That Goal
-would still exclude other families, public release, official language packs and
-educational claims.
+names, bounded retention and parent-controlled backups. You can record
+provisional preferences for discussion and obtain the applicable reviews above.
+Once those reviews and open questions are resolved, you may record a separate
+owner decision. You could then commission a household-ready Goal covering the
+chosen origin, identity, retention, notices, settings, storage recovery, ordinary
+backup/restore and the selected device protocol. Any implementation or real-use
+trial would need its own explicit authorisation.
 
 ## Open questions for the owner
 
